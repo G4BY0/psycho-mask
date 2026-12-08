@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 660" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <style>
+    .bg { fill: #fbf6ea; stroke: #120b07; stroke-width: 3; }
+    .box { fill: #fff; stroke: #120b07; stroke-width: 2.5; }
+    .box-mcu { fill: #1b2a3a; stroke: #120b07; stroke-width: 2.5; }
+    .box-opt { fill: #fff; stroke: #120b07; stroke-width: 2; stroke-dasharray: 6 4; }
+    .box-led { fill: #fff3ef; stroke: #d7261e; stroke-width: 2.5; }
+    .box-mist { fill: #eef8ff; stroke: #1677c9; stroke-width: 2.5; }
+    .t { font-size: 14px; fill: #120b07; font-weight: 700; }
+    .s { font-size: 11.5px; fill: #5b4330; }
+    .w { fill: #fff; }
+    .pin { font-size: 12px; font-weight: 700; fill: #ffd21f; font-family: Consolas, monospace; }
+    .pinl { font-size: 11px; fill: #9fb3c8; font-family: Consolas, monospace; }
+    .vbat { stroke: #d7261e; stroke-width: 3.5; fill: none; }
+    .gnd { stroke: #120b07; stroke-width: 3.5; fill: none; }
+    .data { stroke: #1d9b3a; stroke-width: 3; fill: none; }
+    .sig { stroke: #1677c9; stroke-width: 3; fill: none; }
+    .net { font-size: 11px; font-weight: 700; font-family: Consolas, monospace; }
+    .title { font-size: 22px; font-weight: 900; fill: #120b07; letter-spacing: .5px; }
+    .dot { fill: #120b07; }
+  </style>
+
+  <rect class="bg" x="2" y="2" width="996" height="656" rx="14"/>
+  <text class="title" x="30" y="38">PSYCHO MASK · diagrama de conexiones</text>
+  <text class="s" x="30" y="58">Todo va montado detrás de la máscara. Los pines se cambian en include/config.h</text>
+
+  <!-- USB -->
+  <rect class="box" x="30" y="90" width="130" height="60" rx="8"/>
+  <text class="t" x="95" y="116" text-anchor="middle">USB 5 V</text>
+  <text class="s" x="95" y="134" text-anchor="middle">solo para cargar</text>
+  <path class="vbat" d="M160 112 H230"/>
+  <path class="gnd" d="M160 132 H230"/>
+
+  <!-- TP4056 -->
+  <rect class="box" x="230" y="82" width="200" height="104" rx="8"/>
+  <text class="t" x="330" y="108" text-anchor="middle">TP4056 + DW01</text>
+  <text class="s" x="330" y="125" text-anchor="middle">cargador con protección</text>
+  <text class="s" x="240" y="146">IN+ / IN−</text>
+  <text class="s" x="420" y="146" text-anchor="end">OUT+ / OUT−</text>
+  <text class="s" x="270" y="178">B+</text>
+  <text class="s" x="372" y="178">B−</text>
+
+  <!-- LiPo -->
+  <rect class="box" x="240" y="236" width="180" height="62" rx="8"/>
+  <text class="t" x="330" y="262" text-anchor="middle">LiPo 1S · 3.7 V</text>
+  <text class="s" x="330" y="280" text-anchor="middle">celda de 1 sola batería</text>
+  <path class="vbat" d="M280 186 V236"/>
+  <path class="gnd" d="M380 186 V236"/>
+
+  <!-- switch -->
+  <path class="vbat" d="M430 112 H500"/>
+  <rect class="box" x="500" y="90" width="96" height="44" rx="8"/>
+  <text class="t" x="548" y="117" text-anchor="middle">SWITCH</text>
+  <path class="vbat" d="M596 112 H960"/>
+  <text class="net" x="760" y="104" fill="#d7261e">VBAT  3.3 – 4.2 V</text>
+  <rect class="box-opt" x="618" y="124" width="250" height="34" rx="6"/>
+  <text class="s" x="743" y="145" text-anchor="middle">opcional: MT3608 → 5 V si el atomizador lo pide</text>
+
+  <!-- GND bus -->
+  <path class="gnd" d="M430 166 H456 V616 H960"/>
+  <text class="net" x="900" y="608">GND</text>
+
+  <!-- D1 mini -->
+  <rect class="box-mcu" x="490" y="200" width="210" height="330" rx="10"/>
+  <text class="t w" x="595" y="228" text-anchor="middle" fill="#fff">WEMOS D1 MINI</text>
+  <text class="pinl" x="595" y="246" text-anchor="middle">ESP8266 · WiFi AP</text>
+  <text class="pin" x="502" y="282">5V</text>   <text class="pinl" x="530" y="282">← VBAT (LDO interno)</text>
+  <text class="pin" x="502" y="318">GND</text>
+  <text class="pin" x="502" y="450">D5</text>   <text class="pinl" x="530" y="450">GPIO14</text>
+  <text class="pin" x="502" y="490">A0</text>   <text class="pinl" x="530" y="490">ADC</text>
+  <text class="pin" x="688" y="340" text-anchor="end">D2</text> <text class="pinl" x="660" y="340" text-anchor="end">GPIO4</text>
+  <text class="pin" x="688" y="440" text-anchor="end">D1</text> <text class="pinl" x="660" y="440" text-anchor="end">GPIO5</text>
+  <path class="vbat" d="M612 112 V176 H474 V278 H490"/>
+  <circle cx="612" cy="112" r="5" fill="#d7261e"/>
+  <path class="gnd" d="M456 314 H490"/>
+  <circle class="dot" cx="456" cy="314" r="5"/>
+
+  <!-- LEDs -->
+  <path class="data" d="M700 336 H738 V206 H790"/>
+  <rect class="box" x="724" y="258" width="28" height="56" rx="4"/>
+  <text class="s" x="738" y="290" text-anchor="middle" transform="rotate(-90 738 288)">330 Ω</text>
+  <rect class="box-led" x="790" y="176" width="170" height="60" rx="8"/>
+  <text class="t" x="875" y="201" text-anchor="middle">WS2812B · OJO IZQ</text>
+  <text class="s" x="875" y="221" text-anchor="middle">DIN ← D2 · VDD ← VBAT</text>
+  <path class="data" d="M875 236 V262"/>
+  <text class="net" x="882" y="254" fill="#1d9b3a">DOUT→DIN</text>
+  <rect class="box-led" x="790" y="262" width="170" height="60" rx="8"/>
+  <text class="t" x="875" y="287" text-anchor="middle">WS2812B · OJO DER</text>
+  <text class="s" x="875" y="307" text-anchor="middle">detrás del lente de anteojo</text>
+  <path class="vbat" d="M960 112 V318"/>
+  <text class="s" x="792" y="342">C 1000 µF entre VBAT y GND</text>
+
+  <!-- Mist -->
+  <path class="sig" d="M700 436 H790"/>
+  <rect class="box" x="790" y="396" width="170" height="80" rx="8"/>
+  <text class="t" x="875" y="420" text-anchor="middle">MOSFET canal N</text>
+  <text class="s" x="875" y="438" text-anchor="middle">logic-level: AO3400 / IRLZ44N</text>
+  <text class="s" x="875" y="454" text-anchor="middle">gate 220 Ω · pull-down 10 kΩ</text>
+  <text class="s" x="875" y="469" text-anchor="middle">S → GND ⟶</text>
+  <path class="gnd" d="M875 506 V476"/>
+  <text class="net" x="868" y="494" text-anchor="end">D → GND módulo</text>
+  <rect class="box-mist" x="790" y="506" width="170" height="72" rx="8"/>
+  <text class="t" x="875" y="531" text-anchor="middle">ATOMIZADOR</text>
+  <text class="s" x="875" y="549" text-anchor="middle">humidificador ultrasónico</text>
+  <text class="s" x="875" y="565" text-anchor="middle">+ ← VBAT / 5 V</text>
+  <path class="gnd" d="M960 452 H975 V616"/>
+  <path class="vbat" d="M960 318 V380 H985 V542 H960"/>
+  <circle cx="975" cy="616" r="5" class="dot"/>
+
+  <!-- opcionales -->
+  <rect class="box-opt" x="236" y="420" width="196" height="54" rx="8"/>
+  <text class="t" x="335" y="443" text-anchor="middle">PULSADOR (opc.)</text>
+  <text class="s" x="335" y="461" text-anchor="middle">D5 ↔ GND · mantener = RAGE</text>
+  <path class="sig" d="M432 446 H490"/>
+
+  <rect class="box-opt" x="236" y="500" width="196" height="54" rx="8"/>
+  <text class="t" x="335" y="523" text-anchor="middle">SENSOR BATERÍA (opc.)</text>
+  <text class="s" x="335" y="541" text-anchor="middle">VBAT → 100 kΩ → A0</text>
+  <path class="sig" d="M432 527 H440 V486 H490"/>
+
+  <!-- leyenda -->
+  <g transform="translate(30 596)">
+    <path class="vbat" d="M0 0 H28"/><text class="s" x="36" y="4">VBAT</text>
+    <path class="gnd" d="M90 0 H118"/><text class="s" x="126" y="4">GND</text>
+    <path class="data" d="M170 0 H198"/><text class="s" x="206" y="4">datos LED</text>
+    <path class="sig" d="M280 0 H308"/><text class="s" x="316" y="4">señal</text>
+    <rect class="box-opt" x="370" y="-9" width="26" height="18" rx="3"/><text class="s" x="404" y="4">opcional</text>
+  </g>
+</svg>

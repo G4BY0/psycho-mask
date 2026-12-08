@@ -1,0 +1,62 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  firmware:
+    name: Firmware (${{ matrix.env }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        env: [d1_mini, nodemcuv2]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/pip
+            ~/.platformio/.cache
+            ~/.platformio/packages
+            ~/.platformio/platforms
+          key: pio-${{ runner.os }}-${{ hashFiles('platformio.ini') }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar PlatformIO
+        run: pip install --upgrade platformio
+
+      - name: Compilar firmware
+        run: pio run -e ${{ matrix.env }}
+
+      - name: Compilar LittleFS (página web)
+        run: pio run -e ${{ matrix.env }} -t buildfs
+
+      - name: Juntar binarios
+        run: |
+          mkdir -p dist
+          cp .pio/build/${{ matrix.env }}/firmware.bin dist/psycho-mask-${{ matrix.env }}-firmware.bin
+          cp .pio/build/${{ matrix.env }}/littlefs.bin dist/psycho-mask-${{ matrix.env }}-littlefs.bin
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: psycho-mask-${{ matrix.env }}
+          path: dist/*.bin
+
+      - name: Publicar release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.bin
+          generate_release_notes: true

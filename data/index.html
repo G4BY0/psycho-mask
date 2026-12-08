@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1b0f08">
+  <meta name="description" content="Panel de control de la máscara Psycho: ojos LED y humo por WiFi.">
+  <title>PSYCHO MASK // Control</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <!-- Si hay internet carga Bangers; si estás conectado solo a la máscara usa las fuentes de respaldo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="rage-overlay" id="rageOverlay" aria-hidden="true">
+    <svg class="rage-burst" viewBox="0 0 200 200"><polygon points="100,0 116,62 176,24 138,78 200,100 138,122 176,176 116,138 100,200 84,138 24,176 62,122 0,100 62,78 24,24 84,62"/></svg>
+    <span class="rage-text">¡¡RAGE!!</span>
+  </div>
+
+  <header class="hud">
+    <div class="brand">
+      <span class="brand-psycho">PSYCHO</span><span class="brand-slash">//</span><span class="brand-mask">MASK</span>
+    </div>
+    <div class="hud-right">
+      <div class="pill" id="connPill" data-state="connecting"><i></i><span>CONECTANDO</span></div>
+      <div class="battery" id="battery" title="Batería">
+        <div class="battery-cells"><b></b><b></b><b></b><b></b><b></b></div>
+        <span id="batteryText">--</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="demo-banner" id="demoBanner" hidden>
+    <strong>MODO DEMO</strong> — no hay máscara conectada. Todo funciona, pero en joda.
+  </div>
+
+  <main class="wrap">
+
+    <!-- ═══════════ HERO ═══════════ -->
+    <section class="hero" aria-label="Vista previa en vivo">
+      <div class="stage" id="stage">
+        <svg class="burst-bg" viewBox="0 0 200 200" aria-hidden="true"><polygon points="100,4 112,60 160,20 136,74 196,70 146,104 192,140 132,130 140,190 100,146 60,190 68,130 8,140 54,104 4,70 64,74 40,20 88,60"/></svg>
+
+        <svg class="mask" id="mask" viewBox="0 0 320 380" role="img" aria-label="Máscara Psycho con los ojos sincronizados con los LEDs">
+          <defs>
+            <pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+              <circle cx="3.5" cy="3.5" r="1.6" fill="#2a1608"/>
+            </pattern>
+            <clipPath id="faceClip">
+              <path d="M160,62 C228,62 266,110 266,172 C266,244 222,310 160,342 C98,310 54,244 54,172 C54,110 92,62 160,62 Z"/>
+            </clipPath>
+            <filter id="glow" x="-150%" y="-150%" width="400%" height="400%">
+              <feGaussianBlur stdDeviation="9"/>
+            </filter>
+            <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="2.4"/>
+            </filter>
+          </defs>
+
+          <g class="head" id="head">
+            <!-- pelo -->
+            <path class="hair" d="M66,128 L44,70 L84,92 L80,30 L118,70 L132,14 L154,62 L176,8 L190,60 L226,22 L222,78 L268,52 L252,104 L282,104 L258,132 Z"/>
+            <path class="hair-lines" d="M92,92 L104,58 M140,70 L150,36 M182,66 L196,34 M226,84 L246,64"/>
+
+            <!-- cara -->
+            <path class="face" d="M160,62 C228,62 266,110 266,172 C266,244 222,310 160,342 C98,310 54,244 54,172 C54,110 92,62 160,62 Z"/>
+            <g clip-path="url(#faceClip)">
+              <path class="face-shade" d="M206,58 C262,100 282,190 246,262 C222,306 192,332 160,346 L330,360 L330,40 Z"/>
+              <path d="M206,58 C262,100 282,190 246,262 C222,306 192,332 160,346 L330,360 L330,40 Z" fill="url(#dots)" opacity=".28"/>
+              <path class="face-hi" d="M86,120 C96,96 118,82 140,78"/>
+            </g>
+
+            <!-- pintura de guerra -->
+            <g class="paint">
+              <path d="M160,70 L96,158"/>
+              <path d="M160,70 L224,158"/>
+              <path class="thin" d="M160,98 L120,156"/>
+              <path class="thin" d="M160,98 L200,156"/>
+              <path class="thin" d="M160,72 L160,132"/>
+              <path class="drip" d="M96,158 L90,228 M224,158 L230,228"/>
+            </g>
+
+            <!-- costuras -->
+            <path class="stitches" d="M70,150 l-10,4 M66,180 l-10,2 M70,210 l-10,0 M78,238 l-9,-3 M250,150 l10,4 M254,180 l10,2 M250,210 l10,0 M242,238 l9,-3"/>
+            <path class="face-line" d="M160,62 C228,62 266,110 266,172 C266,244 222,310 160,342 C98,310 54,244 54,172 C54,110 92,62 160,62 Z"/>
+
+            <!-- ojos -->
+            <g class="eye" id="eyeL" transform="translate(110 182)">
+              <circle class="rim" r="37"/>
+              <circle class="rivet" cx="0" cy="-30" r="3"/><circle class="rivet" cx="26" cy="15" r="3"/><circle class="rivet" cx="-26" cy="15" r="3"/>
+              <circle class="lens" r="27"/>
+              <circle class="lens-light" r="25"/>
+              <circle class="lens-core" r="9"/>
+              <path class="lens-reflex" d="M-15,-12 A19,19 0 0 1 2,-20"/>
+            </g>
+            <g class="eye" id="eyeR" transform="translate(210 182)">
+              <circle class="rim" r="37"/>
+              <circle class="rivet" cx="0" cy="-30" r="3"/><circle class="rivet" cx="26" cy="15" r="3"/><circle class="rivet" cx="-26" cy="15" r="3"/>
+              <circle class="lens" r="27"/>
+              <circle class="lens-light" r="25"/>
+              <circle class="lens-core" r="9"/>
+              <path class="lens-reflex" d="M-15,-12 A19,19 0 0 1 2,-20"/>
+            </g>
+            <circle class="eye-glow" id="glowL" cx="110" cy="182" r="40" filter="url(#glow)"/>
+            <circle class="eye-glow" id="glowR" cx="210" cy="182" r="40" filter="url(#glow)"/>
+
+            <!-- bozal / respirador -->
+            <g class="mouth" transform="translate(160 288)">
+              <path class="spike" d="M-36,8 L-54,22 L-32,22 Z M36,8 L54,22 L32,22 Z M-20,24 L-26,44 L-10,30 Z M20,24 L26,44 L10,30 Z M0,28 L0,50 L8,30 Z"/>
+              <ellipse class="metal" rx="38" ry="28"/>
+              <ellipse class="metal-in" rx="26" ry="17"/>
+              <path class="grill" d="M-16,-10 L-16,10 M-8,-14 L-8,14 M0,-15 L0,15 M8,-14 L8,14 M16,-10 L16,10"/>
+              <circle class="rivet" cx="-31" cy="-6" r="3"/><circle class="rivet" cx="31" cy="-6" r="3"/>
+            </g>
+          </g>
+
+          <!-- humo -->
+          <g class="mist" id="mistFx" transform="translate(160 300)" filter="url(#soft)">
+            <circle style="--d:0s;--x:-14px" r="10"/>
+            <circle style="--d:.35s;--x:12px" r="13"/>
+            <circle style="--d:.7s;--x:-4px" r="9"/>
+            <circle style="--d:1.05s;--x:18px" r="11"/>
+            <circle style="--d:1.4s;--x:-20px" r="14"/>
+            <circle style="--d:1.75s;--x:6px" r="10"/>
+          </g>
+        </svg>
+
+        <div class="bubble" id="bubble" aria-live="polite"><span id="bubbleText">¿HOLA? ¿QUIÉN ME DESPERTÓ?</span></div>
+      </div>
+
+      <div class="rage-zone">
+        <button class="btn-rage" id="rageBtn" type="button">
+          <span class="btn-rage-label">RAGE!</span>
+          <span class="btn-rage-sub">ojos en llamas + humo</span>
+        </button>
+        <div class="rage-meter">
+          <span>NIVEL DE LOCURA</span>
+          <div class="meter"><i id="rageBar"></i></div>
+          <b id="rageCount">×0</b>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ OJOS ═══════════ -->
+    <section class="panel" aria-labelledby="eyesTitle">
+      <h2 class="tab" id="eyesTitle">OJOS</h2>
+      <p class="hint">Dos WS2812B detrás de lentes de anteojos de sol. La vista de arriba copia exactamente lo que hacen los LEDs.</p>
+
+      <div class="modes" id="modes" role="group" aria-label="Efecto de los ojos"></div>
+
+      <h3 class="label">COLOR</h3>
+      <div class="swatches" id="swatches" role="group" aria-label="Colores">
+        <label class="swatch custom" title="Color personalizado">
+          <input type="color" id="colorInput" value="#ff2a00" aria-label="Color personalizado">
+          <span>+</span>
+        </label>
+      </div>
+
+      <div class="sliders">
+        <label class="slider">
+          <span class="label">BRILLO <output id="brightOut">70%</output></span>
+          <input type="range" id="brightness" min="5" max="255" value="180">
+        </label>
+        <label class="slider">
+          <span class="label">VELOCIDAD <output id="speedOut">50</output></span>
+          <input type="range" id="speed" min="1" max="100" value="50">
+        </label>
+      </div>
+    </section>
+
+    <!-- ═══════════ HUMO ═══════════ -->
+    <section class="panel panel-alt" aria-labelledby="mistTitle">
+      <h2 class="tab tab-blue" id="mistTitle">HUMO</h2>
+      <p class="hint">Atomizador ultrasónico detrás del bozal. Se corta solo después de <b id="maxOnText">45</b>&nbsp;s seguidos para que no se queme si se queda sin agua.</p>
+
+      <div class="segmented" id="mistModes" role="group" aria-label="Modo del humo">
+        <button type="button" data-mode="off">OFF</button>
+        <button type="button" data-mode="on">ON</button>
+        <button type="button" data-mode="pulse">PULSO</button>
+      </div>
+
+      <div class="mist-status" id="mistStatus">
+        <div class="tank"><i id="tankFill"></i></div>
+        <div>
+          <b id="mistState">APAGADO</b>
+          <small id="mistDetail">Listo para fumar (vapor de agua, tranqui).</small>
+        </div>
+      </div>
+
+      <div class="bursts">
+        <button type="button" class="btn" data-burst="1500">FSSH 1.5s</button>
+        <button type="button" class="btn" data-burst="4000">FSSSHH 4s</button>
+        <button type="button" class="btn" data-burst="8000">FSSSSHHH 8s</button>
+      </div>
+
+      <div class="sliders" id="pulseSliders">
+        <label class="slider">
+          <span class="label">PULSO ENCENDIDO <output id="pulseOnOut">1.5 s</output></span>
+          <input type="range" id="pulseOn" min="200" max="10000" step="100" value="1500">
+        </label>
+        <label class="slider">
+          <span class="label">PULSO APAGADO <output id="pulseOffOut">3.5 s</output></span>
+          <input type="range" id="pulseOff" min="200" max="20000" step="100" value="3500">
+        </label>
+      </div>
+    </section>
+
+    <!-- ═══════════ SISTEMA ═══════════ -->
+    <section class="panel" aria-labelledby="sysTitle">
+      <h2 class="tab tab-dark" id="sysTitle">SISTEMA</h2>
+      <dl class="stats">
+        <div><dt>FIRMWARE</dt><dd id="sFw">-</dd></div>
+        <div><dt>ENCENDIDA</dt><dd id="sUptime">-</dd></div>
+        <div><dt>IP</dt><dd id="sIp">-</dd></div>
+        <div><dt>CONECTADOS</dt><dd id="sClients">-</dd></div>
+        <div><dt>RAM LIBRE</dt><dd id="sHeap">-</dd></div>
+        <div><dt>BATERÍA</dt><dd id="sBat">-</dd></div>
+        <div><dt>CORTES DE SEGURIDAD</dt><dd id="sTrips">-</dd></div>
+        <div><dt>CHIP</dt><dd id="sChip">-</dd></div>
+      </dl>
+      <div class="sys-actions">
+        <span class="saved" id="savedNote">Los cambios se guardan solos en la máscara.</span>
+        <button type="button" class="btn btn-danger" id="rebootBtn">REINICIAR</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p><b>PSYCHO MASK</b> · ESP8266 + WS2812B + humo · hecho a mano por <b>G4BY</b></p>
+    <p class="legal">Proyecto de fans, sin fines de lucro. No está afiliado con Gearbox Software ni 2K. Borderlands es marca de sus respectivos dueños.</p>
+  </footer>
+
+  <div class="pops" id="pops" aria-hidden="true"></div>
+  <script src="app.js"></script>
+</body>
+</html>
