@@ -8,7 +8,7 @@
 #define FW_VERSION "dev"
 #endif
 
-// ── Pines (Wemos D1 mini / NodeMCU) ─────────────────────────────
+// ── Pines (NodeMCU / Wemos D1 mini) ─────────────────────────────
 #define PIN_EYES       D2   // GPIO4  → DIN del 1er WS2812B (330 Ω en serie)
 #define PIN_MIST       D1   // GPIO5  → gate del MOSFET del atomizador
 #define PIN_BUTTON     D5   // GPIO14 → pulsador a GND (opcional)
@@ -54,7 +54,7 @@
 #define BUTTON_LONG_MS    700   // mantener = RAGE; toque corto = siguiente efecto
 
 // ── Batería (LiPo 1S) ───────────────────────────────────────────
-// En el D1 mini, A0 ya tiene un divisor 220k/100k (rango 0-3.2 V).
+// En la NodeMCU y el D1 mini, A0 ya tiene un divisor 220k/100k (rango 0-3.2 V).
 // Sumando una resistencia de 100k en serie desde BAT+ el rango pasa a 0-4.2 V.
 #define BATTERY_SENSE_ENABLED  0
 #define BATTERY_FULL_SCALE_V   4.20f   // tensión que equivale a ADC = 1023

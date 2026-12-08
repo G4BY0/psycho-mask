@@ -1,6 +1,8 @@
 <div align="center">
 
-<img src="docs/img/cosplay.webp" alt="Cosplay de Psycho con la máscara terminada" width="420">
+<img src="docs/img/demo.gif" alt="La máscara echando humo y prendiendo los ojos" height="420">
+&nbsp;
+<img src="docs/img/cosplay.webp" alt="Cosplay de Psycho con la máscara terminada" height="420">
 
 # PSYCHO MASK
 
@@ -47,6 +49,17 @@ Un cosplay de **Psycho** con una máscara que cobra vida. Detrás de la máscara
 
 Desde el celular se elige el efecto de los ojos, el color y el brillo, se prende el humo y, para los momentos importantes, se aprieta **RAGE!**: los ojos se prenden fuego y sale una bocanada de humo.
 
+<table>
+  <tr>
+    <td align="center"><img src="docs/img/eyes-on.webp" alt="Ojos LED prendidos en rojo" width="320"></td>
+    <td align="center"><img src="docs/img/inside.webp" alt="Electrónica montada por dentro de la máscara" width="320"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Ojos encendidos detrás de los lentes</sub></td>
+    <td align="center"><sub>Por dentro: NodeMCU, cableado y atomizador</sub></td>
+  </tr>
+</table>
+
 ## Qué hace
 
 | | |
@@ -86,12 +99,13 @@ Detalles:
 
 | Cant. | Componente | Notas |
 |:---:|---|---|
-| 1 | **Wemos D1 mini** (ESP8266) | o NodeMCU, hay un entorno para cada una |
+| 1 | **NodeMCU v2/v3** (ESP8266) | o Wemos D1 mini, hay un entorno para cada una |
 | 2 | **LED WS2812B** | en cadena: DOUT del izquierdo → DIN del derecho |
 | 2 | Lentes de anteojos de sol | delante de los LEDs, hacen de difusor |
 | 1 | **Módulo humidificador ultrasónico** 5 V | los de USB con pastilla piezo de 16-20 mm |
 | 1 | MOSFET canal N logic-level | AO3400, IRLZ44N o similar |
 | 1 | **Batería LiPo 1S** (3.7 V) | |
+| 1 | **Elevador MT3608** | LiPo → 5 V para la placa, los LEDs y el atomizador |
 | 1 | **Módulo cargador TP4056** con protección (DW01) | carga por USB |
 | 1 | Interruptor deslizante | corte general |
 | 1 | Resistencia 330 Ω | en serie con la línea de datos de los LEDs |
@@ -104,7 +118,7 @@ Detalles:
 
 <img src="docs/wiring.svg" alt="Diagrama de conexiones" width="100%">
 
-| Señal | Pin D1 mini | GPIO | Va a |
+| Señal | Pin | GPIO | Va a |
 |---|:---:|:---:|---|
 | Datos de los ojos | `D2` | 4 | DIN del primer WS2812B (con 330 Ω) |
 | Humo | `D1` | 5 | gate del MOSFET |
@@ -116,9 +130,9 @@ Detalles:
 
 ### Alimentación
 
-La LiPo alimenta todo de forma directa (3.3–4.2 V). El D1 mini la recibe en el pin `5V` y la baja a 3.3 V con su regulador interno. Los WS2812B funcionan bien con la tensión de la LiPo y, al estar alimentados con menos de 5 V, aceptan sin problema los 3.3 V de datos del ESP8266, así que **no hace falta conversor de nivel**.
+LiPo → TP4056 → interruptor → **elevador MT3608 a 5 V**, y de ahí salen la NodeMCU (pin `VIN`), los dos WS2812B y el atomizador. El elevador es necesario porque el regulador AMS1117 de la NodeMCU pide unos 4.3 V o más en `VIN`, más de lo que da la LiPo, y porque el atomizador rinde mucho mejor a 5 V.
 
-Algunos atomizadores rinden poco por debajo de 5 V. Si el tuyo tira poco humo, poné un elevador **MT3608** a 5 V solo para el atomizador.
+Los WS2812B a 5 V esperan un "1" lógico de al menos 3.5 V y el ESP8266 da 3.3 V. Con cables cortos y la resistencia de 330 Ω anda sin problemas. Si el primer LED titila o muestra colores raros, agregá un conversor de nivel (74AHCT125) o alimentá solo los LEDs directo de la LiPo.
 
 ## Firmware
 
@@ -149,7 +163,7 @@ flowchart LR
 - **El humo siempre arranca apagado**, aunque se haya apagado la máscara con el humo prendido.
 - **Guardado con debounce**: los cambios se juntan y se escriben 2.5 s después del último, para no gastar la flash mientras movés un slider.
 
-Uso de recursos en un D1 mini: **RAM 39 %** · **Flash 38 %**.
+Uso de recursos en la NodeMCU: **RAM 39 %** · **Flash 38 %**.
 
 ## Cómo flashearla
 
@@ -167,12 +181,12 @@ pio device monitor     # 3. (opcional) ver el log por serie
 > [!IMPORTANT]
 > Hay que hacer **los dos** uploads. Si solo subís el firmware, la máscara funciona pero la página devuelve 404.
 
-Para NodeMCU: `pio run -e nodemcuv2 -t upload`.
+Para un Wemos D1 mini: `pio run -e d1_mini -t upload`.
 
 **Por WiFi (OTA)**: conectate a la red de la máscara y corré
 
 ```bash
-pio run -e d1_mini_ota -t upload
+pio run -e ota -t upload
 ```
 
 Cada push a `main` compila el firmware y la imagen de LittleFS en GitHub Actions. Si creás un tag `v*`, los `.bin` se adjuntan a un Release.
@@ -292,7 +306,7 @@ psycho-mask/
 | El primer LED anda raro o titila | falta la resistencia de 330 Ω o el capacitor de 1000 µF |
 | El humo no arranca con `ON` | tu módulo necesita que le aprieten el botón: usá `MIST_DRIVE_BUTTON` |
 | El humo se apaga solo | es el corte de seguridad, está bien: dale `ON` de nuevo o usá `PULSO` |
-| El ESP se reinicia al prender el humo | caída de tensión: capacitor más grande o elevador aparte para el atomizador |
+| El ESP se reinicia al prender el humo | caída de tensión: capacitor más grande en la salida del MT3608 o un elevador aparte para el atomizador |
 | El celu se desconecta de la red | Android se va de redes sin internet: elegí "mantener conexión" |
 
 ## Próximos pasos

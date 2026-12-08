@@ -48,30 +48,32 @@
   <path class="gnd" d="M380 186 V236"/>
 
   <!-- switch -->
-  <path class="vbat" d="M430 112 H500"/>
-  <rect class="box" x="500" y="90" width="96" height="44" rx="8"/>
-  <text class="t" x="548" y="117" text-anchor="middle">SWITCH</text>
-  <path class="vbat" d="M596 112 H960"/>
-  <text class="net" x="760" y="104" fill="#d7261e">VBAT  3.3 – 4.2 V</text>
-  <rect class="box-opt" x="618" y="124" width="250" height="34" rx="6"/>
-  <text class="s" x="743" y="145" text-anchor="middle">opcional: MT3608 → 5 V si el atomizador lo pide</text>
+  <path class="vbat" d="M430 112 H452"/>
+  <rect class="box" x="452" y="90" width="84" height="44" rx="8"/>
+  <text class="t" x="494" y="117" text-anchor="middle">SWITCH</text>
+  <path class="vbat" d="M536 112 H560"/>
+  <rect class="box" x="560" y="84" width="150" height="56" rx="8"/>
+  <text class="t" x="635" y="108" text-anchor="middle">MT3608</text>
+  <text class="s" x="635" y="126" text-anchor="middle">elevador LiPo → 5 V</text>
+  <path class="vbat" d="M710 112 H960"/>
+  <text class="net" x="800" y="104" fill="#d7261e">+5 V</text>
 
   <!-- GND bus -->
   <path class="gnd" d="M430 166 H456 V616 H960"/>
   <text class="net" x="900" y="608">GND</text>
 
-  <!-- D1 mini -->
+  <!-- NodeMCU -->
   <rect class="box-mcu" x="490" y="200" width="210" height="330" rx="10"/>
-  <text class="t w" x="595" y="228" text-anchor="middle" fill="#fff">WEMOS D1 MINI</text>
+  <text class="t w" x="595" y="228" text-anchor="middle" fill="#fff">NodeMCU v2/v3</text>
   <text class="pinl" x="595" y="246" text-anchor="middle">ESP8266 · WiFi AP</text>
-  <text class="pin" x="502" y="282">5V</text>   <text class="pinl" x="530" y="282">← VBAT (LDO interno)</text>
+  <text class="pin" x="502" y="282">VIN</text>   <text class="pinl" x="536" y="282">← +5 V</text>
   <text class="pin" x="502" y="318">GND</text>
   <text class="pin" x="502" y="450">D5</text>   <text class="pinl" x="530" y="450">GPIO14</text>
   <text class="pin" x="502" y="490">A0</text>   <text class="pinl" x="530" y="490">ADC</text>
   <text class="pin" x="688" y="340" text-anchor="end">D2</text> <text class="pinl" x="660" y="340" text-anchor="end">GPIO4</text>
   <text class="pin" x="688" y="440" text-anchor="end">D1</text> <text class="pinl" x="660" y="440" text-anchor="end">GPIO5</text>
-  <path class="vbat" d="M612 112 V176 H474 V278 H490"/>
-  <circle cx="612" cy="112" r="5" fill="#d7261e"/>
+  <path class="vbat" d="M730 112 V176 H474 V278 H490"/>
+  <circle cx="730" cy="112" r="5" fill="#d7261e"/>
   <path class="gnd" d="M456 314 H490"/>
   <circle class="dot" cx="456" cy="314" r="5"/>
 
@@ -81,14 +83,14 @@
   <text class="s" x="738" y="290" text-anchor="middle" transform="rotate(-90 738 288)">330 Ω</text>
   <rect class="box-led" x="790" y="176" width="170" height="60" rx="8"/>
   <text class="t" x="875" y="201" text-anchor="middle">WS2812B · OJO IZQ</text>
-  <text class="s" x="875" y="221" text-anchor="middle">DIN ← D2 · VDD ← VBAT</text>
+  <text class="s" x="875" y="221" text-anchor="middle">DIN ← D2 · VDD ← +5 V</text>
   <path class="data" d="M875 236 V262"/>
   <text class="net" x="882" y="254" fill="#1d9b3a">DOUT→DIN</text>
   <rect class="box-led" x="790" y="262" width="170" height="60" rx="8"/>
   <text class="t" x="875" y="287" text-anchor="middle">WS2812B · OJO DER</text>
   <text class="s" x="875" y="307" text-anchor="middle">detrás del lente de anteojo</text>
   <path class="vbat" d="M960 112 V318"/>
-  <text class="s" x="792" y="342">C 1000 µF entre VBAT y GND</text>
+  <text class="s" x="792" y="342">C 1000 µF entre +5 V y GND</text>
 
   <!-- Mist -->
   <path class="sig" d="M700 436 H790"/>
@@ -102,7 +104,7 @@
   <rect class="box-mist" x="790" y="506" width="170" height="72" rx="8"/>
   <text class="t" x="875" y="531" text-anchor="middle">ATOMIZADOR</text>
   <text class="s" x="875" y="549" text-anchor="middle">humidificador ultrasónico</text>
-  <text class="s" x="875" y="565" text-anchor="middle">+ ← VBAT / 5 V</text>
+  <text class="s" x="875" y="565" text-anchor="middle">+ ← +5 V</text>
   <path class="gnd" d="M960 452 H975 V616"/>
   <path class="vbat" d="M960 318 V380 H985 V542 H960"/>
   <circle cx="975" cy="616" r="5" class="dot"/>
@@ -115,12 +117,12 @@
 
   <rect class="box-opt" x="236" y="500" width="196" height="54" rx="8"/>
   <text class="t" x="335" y="523" text-anchor="middle">SENSOR BATERÍA (opc.)</text>
-  <text class="s" x="335" y="541" text-anchor="middle">VBAT → 100 kΩ → A0</text>
+  <text class="s" x="335" y="541" text-anchor="middle">B+ → 100 kΩ → A0</text>
   <path class="sig" d="M432 527 H440 V486 H490"/>
 
   <!-- leyenda -->
   <g transform="translate(30 596)">
-    <path class="vbat" d="M0 0 H28"/><text class="s" x="36" y="4">VBAT</text>
+    <path class="vbat" d="M0 0 H28"/><text class="s" x="36" y="4">positivo</text>
     <path class="gnd" d="M90 0 H118"/><text class="s" x="126" y="4">GND</text>
     <path class="data" d="M170 0 H198"/><text class="s" x="206" y="4">datos LED</text>
     <path class="sig" d="M280 0 H308"/><text class="s" x="316" y="4">señal</text>
