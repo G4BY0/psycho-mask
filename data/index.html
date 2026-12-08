@@ -7,7 +7,7 @@
   <meta name="description" content="Panel de control de la máscara Psycho: ojos LED y humo por WiFi.">
   <title>PSYCHO MASK // Control</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <!-- Si hay internet carga Bangers; si estás conectado solo a la máscara usa las fuentes de respaldo -->
+  <!-- Loads Bangers when online; when connected only to the mask it falls back to system fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&display=swap">
   <link rel="stylesheet" href="style.css">
@@ -60,11 +60,11 @@
           </defs>
 
           <g class="head" id="head">
-            <!-- pelo -->
+            <!-- hair -->
             <path class="hair" d="M66,128 L44,70 L84,92 L80,30 L118,70 L132,14 L154,62 L176,8 L190,60 L226,22 L222,78 L268,52 L252,104 L282,104 L258,132 Z"/>
             <path class="hair-lines" d="M92,92 L104,58 M140,70 L150,36 M182,66 L196,34 M226,84 L246,64"/>
 
-            <!-- cara -->
+            <!-- face -->
             <path class="face" d="M160,62 C228,62 266,110 266,172 C266,244 222,310 160,342 C98,310 54,244 54,172 C54,110 92,62 160,62 Z"/>
             <g clip-path="url(#faceClip)">
               <path class="face-shade" d="M206,58 C262,100 282,190 246,262 C222,306 192,332 160,346 L330,360 L330,40 Z"/>
@@ -72,7 +72,7 @@
               <path class="face-hi" d="M86,120 C96,96 118,82 140,78"/>
             </g>
 
-            <!-- pintura de guerra -->
+            <!-- war paint -->
             <g class="paint">
               <path d="M160,70 L96,158"/>
               <path d="M160,70 L224,158"/>
@@ -82,11 +82,11 @@
               <path class="drip" d="M96,158 L90,228 M224,158 L230,228"/>
             </g>
 
-            <!-- costuras -->
+            <!-- stitches -->
             <path class="stitches" d="M70,150 l-10,4 M66,180 l-10,2 M70,210 l-10,0 M78,238 l-9,-3 M250,150 l10,4 M254,180 l10,2 M250,210 l10,0 M242,238 l9,-3"/>
             <path class="face-line" d="M160,62 C228,62 266,110 266,172 C266,244 222,310 160,342 C98,310 54,244 54,172 C54,110 92,62 160,62 Z"/>
 
-            <!-- ojos -->
+            <!-- eyes -->
             <g class="eye" id="eyeL" transform="translate(110 182)">
               <circle class="rim" r="37"/>
               <circle class="rivet" cx="0" cy="-30" r="3"/><circle class="rivet" cx="26" cy="15" r="3"/><circle class="rivet" cx="-26" cy="15" r="3"/>
@@ -106,7 +106,7 @@
             <circle class="eye-glow" id="glowL" cx="110" cy="182" r="40" filter="url(#glow)"/>
             <circle class="eye-glow" id="glowR" cx="210" cy="182" r="40" filter="url(#glow)"/>
 
-            <!-- bozal / respirador -->
+            <!-- mouthpiece / respirator -->
             <g class="mouth" transform="translate(160 288)">
               <path class="spike" d="M-36,8 L-54,22 L-32,22 Z M36,8 L54,22 L32,22 Z M-20,24 L-26,44 L-10,30 Z M20,24 L26,44 L10,30 Z M0,28 L0,50 L8,30 Z"/>
               <ellipse class="metal" rx="38" ry="28"/>
@@ -116,7 +116,7 @@
             </g>
           </g>
 
-          <!-- humo -->
+          <!-- mist -->
           <g class="mist" id="mistFx" transform="translate(160 300)" filter="url(#soft)">
             <circle style="--d:0s;--x:-14px" r="10"/>
             <circle style="--d:.35s;--x:12px" r="13"/>
@@ -143,7 +143,7 @@
       </div>
     </section>
 
-    <!-- ═══════════ OJOS ═══════════ -->
+    <!-- ═══════════ EYES ═══════════ -->
     <section class="panel" aria-labelledby="eyesTitle">
       <h2 class="tab" id="eyesTitle">OJOS</h2>
       <p class="hint">Dos WS2812B detrás de lentes de anteojos de sol. La vista de arriba copia exactamente lo que hacen los LEDs.</p>
@@ -170,7 +170,7 @@
       </div>
     </section>
 
-    <!-- ═══════════ HUMO ═══════════ -->
+    <!-- ═══════════ MIST ═══════════ -->
     <section class="panel panel-alt" aria-labelledby="mistTitle">
       <h2 class="tab tab-blue" id="mistTitle">HUMO</h2>
       <p class="hint">Atomizador ultrasónico detrás del bozal. Se corta solo después de <b id="maxOnText">45</b>&nbsp;s seguidos para que no se queme si se queda sin agua.</p>
@@ -207,7 +207,7 @@
       </div>
     </section>
 
-    <!-- ═══════════ SISTEMA ═══════════ -->
+    <!-- ═══════════ SYSTEM ═══════════ -->
     <section class="panel" aria-labelledby="sysTitle">
       <h2 class="tab tab-dark" id="sysTitle">SISTEMA</h2>
       <dl class="stats">

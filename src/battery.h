@@ -2,7 +2,7 @@
 #include <Arduino.h>
 #include "config.h"
 
-// Lectura de la LiPo 1S por A0 (opcional, ver BATTERY_SENSE_ENABLED).
+// 1S LiPo reading on A0 (optional, see BATTERY_SENSE_ENABLED).
 class Battery {
  public:
   void begin();

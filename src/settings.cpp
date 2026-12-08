@@ -9,14 +9,14 @@ namespace settings {
 bool load() {
   File f = LittleFS.open(SETTINGS_PATH, "r");
   if (!f) {
-    Serial.println(F("[cfg] sin settings.json, uso valores por defecto"));
+    Serial.println(F("[cfg] no settings.json, using defaults"));
     return false;
   }
   JsonDocument doc;
   DeserializationError err = deserializeJson(doc, f);
   f.close();
   if (err) {
-    Serial.printf("[cfg] settings.json corrupto (%s)\n", err.c_str());
+    Serial.printf("[cfg] corrupt settings.json (%s)\n", err.c_str());
     return false;
   }
 
@@ -29,7 +29,7 @@ bool load() {
   mist.setPulse(doc["mist"]["pulseOn"] | MIST_DEFAULT_PULSE_ON,
                 doc["mist"]["pulseOff"] | MIST_DEFAULT_PULSE_OFF);
 
-  Serial.println(F("[cfg] configuración cargada"));
+  Serial.println(F("[cfg] settings loaded"));
   return true;
 }
 
@@ -44,12 +44,12 @@ bool save() {
 
   File f = LittleFS.open(SETTINGS_PATH, "w");
   if (!f) {
-    Serial.println(F("[cfg] no pude escribir settings.json"));
+    Serial.println(F("[cfg] could not write settings.json"));
     return false;
   }
   serializeJson(doc, f);
   f.close();
-  Serial.println(F("[cfg] guardado"));
+  Serial.println(F("[cfg] saved"));
   return true;
 }
 

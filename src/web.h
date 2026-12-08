@@ -1,6 +1,6 @@
 #pragma once
 
-// Punto de acceso WiFi + portal cautivo + servidor HTTP con la API REST.
+// Wi-Fi access point + captive portal + HTTP server with the REST API.
 namespace web {
 void begin();
 void loop();

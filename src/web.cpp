@@ -35,11 +35,11 @@ void sendError(int code, const __FlashStringHelper* msg) {
 
 bool readBody(JsonDocument& doc) {
   if (!server.hasArg(F("plain"))) {
-    sendError(400, F("body JSON requerido"));
+    sendError(400, F("JSON body required"));
     return false;
   }
   if (deserializeJson(doc, server.arg(F("plain")))) {
-    sendError(400, F("JSON inválido"));
+    sendError(400, F("invalid JSON"));
     return false;
   }
   return true;
@@ -106,12 +106,12 @@ void handleEyes() {
 
   if (in["mode"].is<const char*>()) {
     EyeMode m;
-    if (!eyeModeFromName(in["mode"], m)) return sendError(400, F("modo de ojos desconocido"));
+    if (!eyeModeFromName(in["mode"], m)) return sendError(400, F("unknown eye mode"));
     eyes.setMode(m);
   }
   if (in["color"].is<const char*>()) {
     uint32_t c;
-    if (!parseHexColor(in["color"], c)) return sendError(400, F("color inválido, usá #rrggbb"));
+    if (!parseHexColor(in["color"], c)) return sendError(400, F("invalid color, use #rrggbb"));
     eyes.setColor(c);
   }
   if (in["brightness"].is<int>()) eyes.setBrightness(constrain(in["brightness"].as<int>(), 0, 255));
@@ -131,7 +131,7 @@ void handleMist() {
   }
   if (in["mode"].is<const char*>()) {
     MistMode m;
-    if (!mistModeFromName(in["mode"], m)) return sendError(400, F("modo de humo desconocido"));
+    if (!mistModeFromName(in["mode"], m)) return sendError(400, F("unknown mist mode"));
     mist.setMode(m);
   }
   if (in["burst"].is<int>()) mist.burst(in["burst"].as<int>());
@@ -156,7 +156,7 @@ void handleReboot() {
   requestReboot();
 }
 
-// ── archivos estáticos + portal cautivo ─────────────────────────
+// ── static files + captive portal ───────────────────────────────
 
 const char* contentType(const String& path) {
   if (path.endsWith(".html")) return "text/html; charset=utf-8";
@@ -195,14 +195,14 @@ bool isOurHost(const String& host) {
 }
 
 void handleNotFound() {
-  // Portal cautivo: cualquier dominio que no sea el nuestro → redirigir a la UI.
+  // Captive portal: any domain that isn't ours → redirect to the UI.
   if (!isOurHost(server.hostHeader())) {
     server.sendHeader(F("Location"), String(F("http://")) + kApIp.toString() + "/", true);
     server.send(302, F("text/plain"), "");
     return;
   }
   if (serveFile(server.uri())) return;
-  server.send(404, F("text/plain"), F("404 - aca no hay nada, bandido"));
+  server.send(404, F("text/plain"), F("404 - nothing here, bandit"));
 }
 
 void setupWifi() {
@@ -212,10 +212,10 @@ void setupWifi() {
   WiFi.mode(sta ? WIFI_AP_STA : WIFI_AP);
   WiFi.softAPConfig(kApIp, kApIp, kApMask);
   WiFi.softAP(AP_SSID, AP_PASSWORD, AP_CHANNEL);
-  Serial.printf("[wifi] AP \"%s\" en %s\n", AP_SSID, WiFi.softAPIP().toString().c_str());
+  Serial.printf("[wifi] AP \"%s\" at %s\n", AP_SSID, WiFi.softAPIP().toString().c_str());
   if (sta) {
     WiFi.begin(WIFI_STA_SSID, WIFI_STA_PASSWORD);
-    Serial.printf("[wifi] conectando a \"%s\"…\n", WIFI_STA_SSID);
+    Serial.printf("[wifi] connecting to \"%s\"…\n", WIFI_STA_SSID);
   }
 }
 
@@ -236,7 +236,7 @@ void begin() {
   server.on(F("/api/reboot"), HTTP_POST, handleReboot);
   server.onNotFound(handleNotFound);
   server.begin();
-  Serial.println(F("[web] servidor listo → http://" HOSTNAME ".local"));
+  Serial.println(F("[web] server ready → http://" HOSTNAME ".local"));
 }
 
 void loop() {

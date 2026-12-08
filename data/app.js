@@ -1,9 +1,10 @@
 /* ════════════════════════════════════════════════════════════════
-   PSYCHO MASK — panel de control
-   · Habla con el ESP8266 por /api/*
-   · Si no hay máscara (abriste el HTML suelto) entra en MODO DEMO
-   · El motor de efectos es un port 1:1 de src/eyes.cpp, así la
-     vista previa hace exactamente lo mismo que los LEDs reales.
+   PSYCHO MASK — control panel
+   · Talks to the ESP8266 over /api/*
+   · With no mask (e.g. the HTML opened on its own) it runs in DEMO MODE
+   · The effects engine is a 1:1 port of src/eyes.cpp, so the
+     preview does exactly what the real LEDs do.
+   · UI text is intentionally in Spanish.
    ════════════════════════════════════════════════════════════════ */
 (() => {
   "use strict";
@@ -11,7 +12,7 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
-  // ── catálogo ────────────────────────────────────────────────────
+  // ── catalog ───────────────────────────────────────────────────────
   const MODES = [
     ["off", "APAGADO"], ["solid", "FIJO"], ["breathe", "RESPIRA"], ["blink", "PARPADEO"],
     ["flicker", "LOCURA"], ["heartbeat", "LATIDO"], ["strobe", "ESTROBO"],
@@ -38,7 +39,7 @@
   const RAGE_LINES = ["¡¡AAAAARGH!!", "¡¡FUEGO EN LOS OJOS!!", "¡¡NADIE ME CALMA!!", "¡¡RAGE!! ¡¡RAGE!!"];
   const POPS = ["¡PUM!", "¡ZAS!", "¡KRAK!", "¡BAM!", "¡ZING!", "¡POW!"];
 
-  // ── utilidades de color ─────────────────────────────────────────
+  // ── color helpers ───────────────────────────────────────────────
   const hexToRgb = (h) => {
     const n = parseInt(h.replace("#", ""), 16);
     return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
@@ -53,7 +54,7 @@
   const rand = (a, b) => a + Math.random() * (b - a);
   const randi = (a, b) => Math.floor(rand(a, b));
 
-  // ── motor de efectos (espejo de src/eyes.cpp) ───────────────────
+  // ── effects engine (mirror of src/eyes.cpp) ─────────────────────
   class EyeFx {
     constructor() { this.reset(performance.now()); this.rageUntil = 0; }
     reset(now) {
@@ -152,7 +153,7 @@
     }
   }
 
-  // ── estado ─────────────────────────────────────────────────────
+  // ── state ──────────────────────────────────────────────────────
   let state = {
     fw: "-",
     eyes: { mode: "flicker", color: "#ff2a00", brightness: 180, speed: 50, raging: false },
@@ -166,7 +167,7 @@
   let failCount = 0;
   const mainFx = new EyeFx();
 
-  // ── MODO DEMO: un ESP8266 de mentira ────────────────────────────
+  // ── DEMO MODE: a fake ESP8266 ───────────────────────────────────
   const Demo = {
     t0: Date.now(), mistStart: 0, burstUntil: 0, onSince: 0, cooldownUntil: 0, rageUntil: 0, bat: 4.05,
     tick() {
@@ -210,7 +211,7 @@
     },
   };
 
-  // ── red ────────────────────────────────────────────────────────
+  // ── network ────────────────────────────────────────────────────────
   async function api(path, body) {
     if (demo) return Demo.handle(path, body || {});
     const opts = body !== undefined
@@ -265,7 +266,7 @@
     debounceTimers[key] = setTimeout(fn, ms);
   }
 
-  // ── UI: construcción ───────────────────────────────────────────
+  // ── UI: build ──────────────────────────────────────────────────
   const modesEl = $("#modes");
   const modeButtons = MODES.map(([id, label]) => {
     const b = document.createElement("button");
@@ -313,7 +314,7 @@
     debounced("speed", () => send("/api/eyes", { speed: state.eyes.speed }));
   });
 
-  // humo
+  // mist
   $$("#mistModes button").forEach((b) => b.addEventListener("click", (ev) => {
     state.mist.mode = b.dataset.mode; lastLocalEdit = Date.now();
     renderMist();
@@ -347,7 +348,7 @@
     send("/api/rage", { ms: 4000 });
   });
 
-  // reiniciar
+  // reboot
   $("#rebootBtn").addEventListener("click", () => {
     if (!confirm("¿Reiniciar la máscara? Se apagan ojos y humo unos segundos.")) return;
     send("/api/reboot", {});
@@ -441,7 +442,7 @@
     state = { ...s, eyes: { ...eyes, raging: s.eyes.raging }, mist };
     if (state.eyes.mode !== prevMode) mainFx.reset(performance.now());
     if (state.eyes.raging && performance.now() > mainFx.rageUntil) {
-      mainFx.rageUntil = performance.now() + 1500; // rage disparado desde el botón físico
+      mainFx.rageUntil = performance.now() + 1500; // rage triggered from the physical button
       $("#stage").classList.add("raging");
     } else if (!state.eyes.raging && performance.now() > mainFx.rageUntil) {
       $("#stage").classList.remove("raging");
@@ -457,7 +458,7 @@
     $("span", pill).textContent = { online: "ONLINE", demo: "DEMO", offline: "SIN SEÑAL", connecting: "CONECTANDO" }[kind];
   }
 
-  // ── animación de ojos (preview grande + miniaturas) ────────────
+  // ── eye animation (big preview + thumbnails) ─────────────────
   const eyeEls = [$("#eyeL"), $("#eyeR")].map((g) => ({
     light: $(".lens-light", g), core: $(".lens-core", g),
   }));
@@ -491,7 +492,7 @@
     requestAnimationFrame(loop);
   }
 
-  // ── personalidad ───────────────────────────────────────────────
+  // ── personality ───────────────────────────────────────────────
   let bubbleLock = 0;
   function say(text, force) {
     const now = Date.now();
@@ -518,7 +519,7 @@
     setTimeout(() => p.remove(), 950);
   }
 
-  // ── arranque ───────────────────────────────────────────────────
+  // ── startup ───────────────────────────────────────────────────
   if (demo) enterDemo();
   else { setConn("connecting"); poll(); }
   applyState(state, true);

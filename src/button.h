@@ -4,8 +4,8 @@
 
 enum class ButtonEvent : uint8_t { None, Short, Long };
 
-// Pulsador a GND con pull-up interno. El "largo" se dispara al llegar
-// a BUTTON_LONG_MS sin esperar a soltar, para que el RAGE sea instantáneo.
+// Push button to GND with internal pull-up. The long press fires as soon as
+// BUTTON_LONG_MS is reached, without waiting for release, so RAGE is instant.
 class Button {
  public:
   void begin() {
@@ -21,7 +21,7 @@ class Button {
       lastRaw_ = raw;
       changedAt_ = now;
     }
-    if (now - changedAt_ < 30) return ButtonEvent::None;  // antirrebote
+    if (now - changedAt_ < 30) return ButtonEvent::None;  // debounce
 
     if (raw && !down_) {
       down_ = true;

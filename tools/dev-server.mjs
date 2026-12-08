@@ -1,7 +1,7 @@
-// Servidor de desarrollo para la UI, sin dependencias.
-//   node tools/dev-server.mjs [puerto]
-// Sirve data/ tal cual lo haría el ESP8266. Como /api/* no existe acá,
-// la página detecta que no hay máscara y arranca en MODO DEMO.
+// Zero-dependency dev server for the UI.
+//   node tools/dev-server.mjs [port]
+// Serves data/ just like the ESP8266 would. Since /api/* doesn't exist here,
+// the page detects there's no mask and starts in DEMO MODE.
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { extname, join, normalize, dirname } from "node:path";
@@ -19,7 +19,7 @@ createServer(async (req, res) => {
   if (path.endsWith("/")) path += "index.html";
   const file = normalize(join(root, path));
   if (!file.startsWith(root) || path.startsWith("/api/")) {
-    res.writeHead(404, { "Content-Type": "application/json" }).end('{"error":"sin máscara"}');
+    res.writeHead(404, { "Content-Type": "application/json" }).end('{"error":"no mask"}');
     return;
   }
   try {

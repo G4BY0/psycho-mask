@@ -34,16 +34,16 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Instalar PlatformIO
+      - name: Install PlatformIO
         run: pip install --upgrade platformio
 
-      - name: Compilar firmware
+      - name: Build firmware
         run: pio run -e ${{ matrix.env }}
 
-      - name: Compilar LittleFS (página web)
+      - name: Build LittleFS image (web page)
         run: pio run -e ${{ matrix.env }} -t buildfs
 
-      - name: Juntar binarios
+      - name: Collect binaries
         run: |
           mkdir -p dist
           cp .pio/build/${{ matrix.env }}/firmware.bin dist/psycho-mask-${{ matrix.env }}-firmware.bin
@@ -54,7 +54,7 @@ jobs:
           name: psycho-mask-${{ matrix.env }}
           path: dist/*.bin
 
-      - name: Publicar release
+      - name: Publish release
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:

@@ -1,7 +1,7 @@
 #include "battery.h"
 
 namespace {
-// Curva aproximada de descarga de una LiPo 1S en reposo.
+// Approximate resting discharge curve of a 1S LiPo.
 struct Point { float v; uint8_t pct; };
 const Point kCurve[] = {
     {3.30f, 0},  {3.45f, 5},  {3.55f, 10}, {3.65f, 20}, {3.70f, 30}, {3.75f, 40},
@@ -17,12 +17,12 @@ void Battery::begin() {
 }
 
 void Battery::update(uint32_t now) {
-  // analogRead seguido interfiere con el WiFi del ESP8266: 1 lectura por segundo alcanza.
+  // Frequent analogRead calls disturb the ESP8266 Wi-Fi: one reading per second is plenty.
   if (!enabled() || now - lastRead_ < 1000) return;
   lastRead_ = now;
 
   float v = analogRead(PIN_BATTERY) / 1023.0f * BATTERY_FULL_SCALE_V;
-  voltage_ = voltage_ * 0.8f + v * 0.2f;  // filtro EMA
+  voltage_ = voltage_ * 0.8f + v * 0.2f;  // EMA filter
   percent_ = toPercent(voltage_);
 
   if (!low_ && voltage_ < BATTERY_LOW_V) low_ = true;

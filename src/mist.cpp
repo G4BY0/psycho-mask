@@ -79,7 +79,7 @@ void Mist::update(uint32_t now) {
   if (coolingDown(now)) want = false;
   else cooldownUntil_ = 0;
 
-  // Corte de seguridad
+  // Safety cutoff
   if (out_ && want && now - onSince_ >= MIST_MAX_ON_MS) {
     want = false;
     burstUntil_ = 0;
@@ -101,7 +101,7 @@ void Mist::update(uint32_t now) {
 void Mist::drive(bool on, uint32_t now) {
   if (on == out_) return;
 #if MIST_DRIVE_MODE == MIST_DRIVE_BUTTON
-  // No encolamos un cambio nuevo hasta terminar de "apretar" el anterior.
+  // Don't queue a new change until the previous "press" sequence is done.
   if (pressesPending_ || pressing_) return;
   pressesPending_ = on ? MIST_BUTTON_PRESSES_ON : MIST_BUTTON_PRESSES_OFF;
 #else

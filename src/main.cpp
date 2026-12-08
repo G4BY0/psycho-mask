@@ -6,8 +6,8 @@
 //   ██║     ███████║   ██║   ╚██████╗██║  ██║╚██████╔╝
 //   ╚═╝     ╚══════╝   ╚═╝    ╚═════╝╚═╝  ╚═╝ ╚═════╝  MASK
 //
-//   ESP8266 · 2× WS2812B (ojos) · atomizador ultrasónico (humo)
-//   LiPo 1S + cargador TP4056 · control por WiFi
+//   ESP8266 · 2× WS2812B (eyes) · ultrasonic mist maker
+//   1S LiPo + TP4056 charger · Wi-Fi control
 // ════════════════════════════════════════════════════════════════
 
 #include <Arduino.h>
@@ -46,7 +46,7 @@ void triggerRage(uint32_t ms) {
   rageCount++;
   eyes.rage(ms);
   mist.burst(ms);
-  Serial.printf("[rage] ¡RAGE #%u! (%u ms)\n", (unsigned)rageCount, (unsigned)ms);
+  Serial.printf("[rage] RAGE #%u! (%u ms)\n", (unsigned)rageCount, (unsigned)ms);
 }
 
 static void setupOta() {
@@ -56,15 +56,15 @@ static void setupOta() {
     mist.setMode(MistMode::Off);
     mist.update(millis());
     LittleFS.end();
-    Serial.println(F("[ota] recibiendo firmware…"));
+    Serial.println(F("[ota] receiving firmware…"));
   });
-  ArduinoOTA.onEnd([] { Serial.println(F("[ota] listo, reiniciando")); });
+  ArduinoOTA.onEnd([] { Serial.println(F("[ota] done, rebooting")); });
   ArduinoOTA.onError([](ota_error_t e) { Serial.printf("[ota] error %u\n", e); });
   ArduinoOTA.begin();
 }
 
 void setup() {
-  // Primero el atomizador: el pin tiene que quedar en "apagado" cuanto antes.
+  // Mist maker first: its pin must be driven "off" as early as possible.
   mist.begin();
 
   Serial.begin(115200);
@@ -79,7 +79,7 @@ void setup() {
 
   fsOk = LittleFS.begin();
   if (fsOk) settings::load();
-  else Serial.println(F("[fs] no pude montar LittleFS (¿corriste 'pio run -t uploadfs'?)"));
+  else Serial.println(F("[fs] could not mount LittleFS (did you run 'pio run -t uploadfs'?)"));
 
   eyes.playBoot();
   web::begin();
@@ -100,7 +100,7 @@ void loop() {
     case ButtonEvent::Short:
       eyes.nextMode();
       markDirty();
-      Serial.printf("[btn] ojos → %s\n", eyeModeName(eyes.mode()));
+      Serial.printf("[btn] eyes → %s\n", eyeModeName(eyes.mode()));
       break;
     case ButtonEvent::Long:
       triggerRage(RAGE_DEFAULT_MS);

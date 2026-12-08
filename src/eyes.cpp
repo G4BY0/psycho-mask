@@ -52,7 +52,7 @@ void Eyes::setMode(EyeMode m) {
 
 void Eyes::nextMode() {
   uint8_t i = (uint8_t)mode_ + 1;
-  if (i >= (uint8_t)EyeMode::Count) i = 1;  // salteamos "off" al ciclar con el botón
+  if (i >= (uint8_t)EyeMode::Count) i = 1;  // skip "off" when cycling with the button
   setMode((EyeMode)i);
 }
 
@@ -107,7 +107,7 @@ void Eyes::render(uint32_t now) {
   strip_.show();
 }
 
-// Arranque tipo tubo fluorescente: parpadeos irregulares que se estabilizan.
+// Fluorescent-tube boot: irregular flickers that settle down.
 void Eyes::renderBoot(uint32_t t, float* lv) {
   float p = t / (float)kBootMs;  // 0..1
   for (uint8_t i = 0; i < EYES_COUNT; i++) {
@@ -116,7 +116,7 @@ void Eyes::renderBoot(uint32_t t, float* lv) {
   }
 }
 
-// RAGE: rojo furioso, desincronizado, con fogonazos blancos.
+// RAGE: furious red, desynced, with white flashes.
 void Eyes::renderRage(uint32_t now, uint32_t* col, float* lv) {
   for (uint8_t i = 0; i < EYES_COUNT; i++) {
     if (due(now, flickNext_[i])) {
@@ -149,7 +149,7 @@ void Eyes::renderMode(uint32_t now, uint32_t t, uint32_t* col, float* lv) {
       if (due(now, nextBlink_)) {
         blinkStart_ = now;
         float base = periodFromSpeed(7000, 1500);
-        // 1 de cada 5 veces, doble parpadeo
+        // 1 in 5 times, double blink
         nextBlink_ = now + (random(5) == 0 ? 280 : (uint32_t)(base * frand(0.6f, 1.4f)));
       }
       float x = (now - blinkStart_) / 170.0f;
@@ -201,7 +201,7 @@ void Eyes::renderMode(uint32_t now, uint32_t t, uint32_t* col, float* lv) {
     }
 
     case EyeMode::Siren: {
-      // Ojo izquierdo: doble flash del color elegido; derecho: doble flash del complementario.
+      // Left eye: double flash of the chosen color; right eye: double flash of its complement.
       float period = periodFromSpeed(1400, 350);
       float ph = fmodf(t, period) / period;
       for (uint8_t i = 0; i < EYES_COUNT; i++) {
@@ -217,7 +217,7 @@ void Eyes::renderMode(uint32_t now, uint32_t t, uint32_t* col, float* lv) {
       if (due(now, glitchNext_)) {
         glitchUntil_ = now + random(25, 110);
         glitchKind_ = random(4);
-        glitchEye_ = random(EYES_COUNT + 1);  // == EYES_COUNT → ambos
+        glitchEye_ = random(EYES_COUNT + 1);  // == EYES_COUNT → both
         glitchColor_ = Adafruit_NeoPixel::ColorHSV(random(65536), 255, 255);
         glitchNext_ = now + (uint32_t)(periodFromSpeed(2500, 250) * frand(0.3f, 1.7f));
       }
@@ -243,7 +243,7 @@ void Eyes::renderMode(uint32_t now, uint32_t t, uint32_t* col, float* lv) {
 void Eyes::writePixel(uint8_t i, uint32_t rgb, float level) {
   level = constrain(level, 0.0f, 1.0f);
   float scale = level * (brightness_ / 255.0f) * (cap_ / 255.0f);
-  if (raging(millis())) scale = level * (cap_ / 255.0f);  // la furia ignora el dimmer
+  if (raging(millis())) scale = level * (cap_ / 255.0f);  // rage ignores the dimmer
   uint8_t r = Adafruit_NeoPixel::gamma8((uint8_t)(((rgb >> 16) & 0xFF) * scale));
   uint8_t g = Adafruit_NeoPixel::gamma8((uint8_t)(((rgb >> 8) & 0xFF) * scale));
   uint8_t b = Adafruit_NeoPixel::gamma8((uint8_t)((rgb & 0xFF) * scale));

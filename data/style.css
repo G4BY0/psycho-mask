@@ -1,6 +1,6 @@
 /* ════════════════════════════════════════════════════════════════
-   PSYCHO MASK — estilo cómic cel-shaded
-   Sin dependencias: anda offline desde el ESP8266.
+   PSYCHO MASK — cel-shaded comic style
+   No dependencies: works offline from the ESP8266.
    ════════════════════════════════════════════════════════════════ */
 
 :root {
@@ -44,7 +44,7 @@ body {
   mix-blend-mode: overlay;
 }
 
-/* ── texto cómic ───────────────────────────────────────────────── */
+/* ── comic text ────────────────────────────────────────────────── */
 .brand, .tab, .label, .btn, .pill, .btn-rage, .rage-text, .bubble, .modes button,
 .segmented button, .stats dt, .demo-banner strong, .rage-meter, .pop, .mist-status b {
   font-family: var(--font-comic);
@@ -52,7 +52,7 @@ body {
   font-weight: 400;
 }
 
-/* ── HUD superior ──────────────────────────────────────────────── */
+/* ── top HUD ───────────────────────────────────────────────────── */
 .hud {
   position: sticky; top: 0; z-index: 20;
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
@@ -171,7 +171,7 @@ body {
   100% { opacity: 0; transform: translate(var(--x), 70px) scale(2.6); }
 }
 
-/* bocadillo */
+/* speech bubble */
 .bubble {
   position: absolute; top: 2%; right: -2%; max-width: 54%;
   padding: 10px 14px 8px; font-size: clamp(15px, 3.6vw, 20px); line-height: 1.05;
@@ -248,7 +248,7 @@ body {
   100% { opacity: 0; transform: scale(1.15); }
 }
 
-/* ── paneles ───────────────────────────────────────────────────── */
+/* ── panels ────────────────────────────────────────────────────── */
 .panel {
   position: relative; padding: 34px 18px 20px;
   background:
@@ -260,7 +260,7 @@ body {
   transform: rotate(-.5deg);
 }
 .panel-alt { transform: rotate(.6deg); }
-.panel::after {  /* esquina doblada */
+.panel::after {  /* folded corner */
   content: ""; position: absolute; right: -4px; bottom: -4px; width: 26px; height: 26px;
   background: linear-gradient(135deg, var(--sand-dark) 50%, transparent 50%);
   border-left: 4px solid var(--ink); border-top: 4px solid var(--ink);
@@ -279,7 +279,7 @@ body {
 .label { display: flex; justify-content: space-between; margin: 16px 0 8px; font-size: 19px; }
 .label output { color: var(--red); }
 
-/* botones genéricos */
+/* generic buttons */
 .btn, .modes button, .segmented button {
   cursor: pointer; color: var(--ink); background: #fff8e6;
   border: 3px solid var(--ink); border-radius: 6px;
@@ -294,7 +294,7 @@ body {
 .btn-danger:hover { background: #ef3a2f; }
 button:focus-visible, input:focus-visible { outline: 3px dashed var(--blue); outline-offset: 3px; }
 
-/* modos de ojos */
+/* eye modes */
 .modes { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 10px; }
 .modes button { display: grid; justify-items: center; gap: 6px; padding: 10px 4px 6px; font-size: 16px; }
 .modes button[aria-pressed="true"] {
@@ -304,7 +304,7 @@ button:focus-visible, input:focus-visible { outline: 3px dashed var(--blue); out
 .mini { display: flex; gap: 10px; padding: 5px 9px; background: #170604; border: 2px solid var(--ink); border-radius: 999px; }
 .mini i { width: 13px; height: 13px; border-radius: 50%; background: #000; transition: none; }
 
-/* colores */
+/* colors */
 .swatches { display: flex; flex-wrap: wrap; gap: 20px 10px; }
 .swatch {
   position: relative; width: 44px; height: 44px; padding: 0; cursor: pointer;
@@ -351,7 +351,7 @@ input[type="range"]::-moz-range-thumb {
   width: 22px; height: 22px; background: var(--yellow); border: 3px solid var(--ink); border-radius: 6px; transform: rotate(45deg);
 }
 
-/* humo */
+/* mist */
 .segmented { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 .segmented button { padding: 12px 6px 9px; font-size: 24px; }
 .segmented button[aria-pressed="true"] { background: var(--blue); color: #fff; text-shadow: 2px 2px 0 var(--ink); transform: rotate(-1.5deg); }
@@ -375,7 +375,7 @@ input[type="range"]::-moz-range-thumb {
 #pulseSliders { transition: opacity .2s; }
 #pulseSliders.dim { opacity: .45; }
 
-/* sistema */
+/* system */
 .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 0; }
 .stats div { padding: 8px 10px; background: rgba(255, 255, 255, .55); border: 2px solid var(--ink); border-radius: 6px; }
 .stats dt { font-size: 13px; color: #6b4b30; }
@@ -384,12 +384,12 @@ input[type="range"]::-moz-range-thumb {
 .saved { font-size: 13px; color: #5b4330; }
 .saved.flash { color: #188a2c; font-weight: 700; }
 
-/* pie */
+/* footer */
 .foot { text-align: center; padding: 10px 16px 34px; color: #cdb48b; font-size: 13px; }
 .foot p { margin: 4px 0; }
 .foot .legal { opacity: .7; font-size: 12px; }
 
-/* onomatopeyas */
+/* onomatopoeias */
 .pops { position: fixed; inset: 0; pointer-events: none; z-index: 45; }
 .pop {
   position: absolute; font-size: 34px; color: var(--yellow);

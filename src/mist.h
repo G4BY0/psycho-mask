@@ -7,9 +7,9 @@ enum class MistMode : uint8_t { Off = 0, On, Pulse, Count };
 const char* mistModeName(MistMode m);
 bool mistModeFromName(const char* name, MistMode& out);
 
-// Controlador del atomizador ultrasónico (el "humo" que sale por la boca).
-// Incluye corte de seguridad: nunca queda encendido más de MIST_MAX_ON_MS seguidos,
-// así un tanque vacío no quema la pastilla piezoeléctrica.
+// Ultrasonic mist maker controller (the "smoke" coming out of the mouth).
+// Includes a safety cutoff: never on for more than MIST_MAX_ON_MS in a row,
+// so an empty tank can't burn out the piezo disc.
 class Mist {
  public:
   void begin();
@@ -44,7 +44,7 @@ class Mist {
   bool out_ = false;
   bool autoOff_ = false;
 
-  // modo BUTTON
+  // BUTTON mode
   uint8_t pressesPending_ = 0;
   bool pressing_ = false;
   uint32_t pressEdgeAt_ = 0;

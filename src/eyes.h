@@ -20,8 +20,8 @@ enum class EyeMode : uint8_t {
 const char* eyeModeName(EyeMode m);
 bool eyeModeFromName(const char* name, EyeMode& out);
 
-// Motor de efectos para los dos WS2812B que hacen de ojos.
-// Todo es no bloqueante: update() se llama en cada vuelta del loop.
+// Effects engine for the two WS2812B eyes.
+// Fully non-blocking: update() is called on every loop iteration.
 class Eyes {
  public:
   void begin();
@@ -65,7 +65,7 @@ class Eyes {
   bool booting_ = false;
   uint32_t rageUntil_ = 0;
 
-  // estado de efectos
+  // effect state
   float flickCur_[EYES_COUNT] = {};
   float flickTarget_[EYES_COUNT] = {};
   uint32_t flickNext_[EYES_COUNT] = {};

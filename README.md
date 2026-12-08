@@ -1,239 +1,248 @@
 <div align="center">
 
-<img src="docs/img/demo.gif" alt="La máscara echando humo y prendiendo los ojos" height="420">
+<img src="docs/img/demo.gif" alt="The mask puffing mist and lighting up its eyes" height="420">
 &nbsp;
-<img src="docs/img/cosplay.webp" alt="Cosplay de Psycho con la máscara terminada" height="420">
+<img src="docs/img/cosplay.webp" alt="Psycho cosplay wearing the finished mask" height="420">
 
 # PSYCHO MASK
 
-**Máscara de Psycho (Borderlands) con ojos LED RGB, humo real y control por WiFi desde el celu.**
+**A Psycho (Borderlands) mask with RGB LED eyes, real mist and Wi-Fi control from your phone.**
 
-ESP8266 · 2× WS2812B · atomizador ultrasónico · LiPo 1S · panel web estilo cómic
+ESP8266 · 2× WS2812B · ultrasonic mist maker · 1S LiPo · comic-style web panel
 
 [![PlatformIO](https://img.shields.io/badge/PlatformIO-ESP8266-f5822a?logo=platformio&logoColor=white)](https://platformio.org/)
 [![Arduino](https://img.shields.io/badge/framework-Arduino-00979D?logo=arduino&logoColor=white)](https://github.com/esp8266/Arduino)
 [![Build](https://github.com/G4BY0/psycho-mask/actions/workflows/build.yml/badge.svg)](https://github.com/G4BY0/psycho-mask/actions/workflows/build.yml)
-[![License: MIT](https://img.shields.io/badge/licencia-MIT-yellow.svg)](LICENSE)
-![Hecho en Argentina](https://img.shields.io/badge/hecho%20en-Argentina-74acdf)
+[![Release](https://img.shields.io/github/v/release/G4BY0/psycho-mask)](https://github.com/G4BY0/psycho-mask/releases/latest)
+[![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](LICENSE)
+![Made in Argentina](https://img.shields.io/badge/made%20in-Argentina-74acdf)
 
 </div>
 
 ---
 
-## Contenido
+## Contents
 
-- [El proyecto](#el-proyecto)
-- [Qué hace](#qué-hace)
-- [Panel de control](#panel-de-control)
+- [The project](#the-project)
+- [Features](#features)
+- [Control panel](#control-panel)
 - [Hardware](#hardware)
 - [Firmware](#firmware)
-- [Cómo flashearla](#cómo-flashearla)
-- [Cómo usarla](#cómo-usarla)
-- [API REST](#api-rest)
-- [Configuración](#configuración)
-- [Estructura del repo](#estructura-del-repo)
-- [Seguridad](#seguridad)
-- [Problemas comunes](#problemas-comunes)
-- [Próximos pasos](#próximos-pasos)
+- [Flashing](#flashing)
+- [Usage](#usage)
+- [REST API](#rest-api)
+- [Configuration](#configuration)
+- [Repository layout](#repository-layout)
+- [Safety](#safety)
+- [Troubleshooting](#troubleshooting)
+- [Roadmap](#roadmap)
 
 ---
 
-## El proyecto
+## The project
 
-Un cosplay de **Psycho** con una máscara que cobra vida. Detrás de la máscara va todo:
+A **Psycho** cosplay with a mask that comes alive. Everything is mounted behind the mask:
 
-- un **ESP8266** que levanta su propia red WiFi y sirve una página de control,
-- **dos LEDs WS2812B** que hacen de ojos, cada uno detrás de un lente sacado de unos anteojos de sol (el vidrio oscuro difumina el punto de luz y hace que el ojo brille parejo),
-- un **humidificador ultrasónico** que tira vapor de agua por el bozal,
-- una **batería LiPo** con su **módulo cargador**, para que funcione toda la convención sin cables.
+- an **ESP8266** that creates its own Wi-Fi network and serves a control page,
+- **two WS2812B LEDs** as eyes, each behind a lens taken from a pair of sunglasses (the dark glass diffuses the LED so the whole eye glows evenly),
+- an **ultrasonic mist maker** that pushes water vapor out through the mouthpiece,
+- a **LiPo battery** with its **charger module**, so it runs a whole convention day with no cables.
 
-Desde el celular se elige el efecto de los ojos, el color y el brillo, se prende el humo y, para los momentos importantes, se aprieta **RAGE!**: los ojos se prenden fuego y sale una bocanada de humo.
+From your phone you pick the eye effect, color and brightness, turn on the mist and, for the big moments, hit **RAGE!**: the eyes catch fire and the mask lets out a burst of mist.
 
 <table>
   <tr>
-    <td align="center"><img src="docs/img/eyes-on.webp" alt="Ojos LED prendidos en rojo" width="320"></td>
-    <td align="center"><img src="docs/img/inside.webp" alt="Electrónica montada por dentro de la máscara" width="320"></td>
+    <td align="center"><img src="docs/img/eyes-on.webp" alt="LED eyes glowing red" width="320"></td>
+    <td align="center"><img src="docs/img/inside.webp" alt="Electronics mounted inside the mask" width="320"></td>
   </tr>
   <tr>
-    <td align="center"><sub>Ojos encendidos detrás de los lentes</sub></td>
-    <td align="center"><sub>Por dentro: NodeMCU, cableado y atomizador</sub></td>
+    <td align="center"><sub>Eyes glowing behind the lenses</sub></td>
+    <td align="center"><sub>Inside: NodeMCU, wiring and mist maker</sub></td>
   </tr>
 </table>
 
-## Qué hace
+## Features
 
 | | |
 |---|---|
-| 👁️ **10 efectos de ojos** | fijo, respiración, parpadeo, locura (flicker), latido, estroboscópico, arcoíris, sirena, glitch y apagado |
-| 🎨 **Color libre** | paleta con 9 colores "elementales" más selector RGB |
-| 💨 **Humo en 3 modos** | apagado, continuo y pulso configurable, más ráfagas de 1.5 s, 4 s y 8 s |
-| 🔥 **RAGE MODE** | ojos rojos desincronizados con fogonazos blancos + humo, desde la web o con el pulsador |
-| 🛡️ **Corte de seguridad** | el atomizador nunca queda prendido más de 45 s seguidos (no se quema si se queda sin agua) |
-| 📶 **WiFi propio + portal cautivo** | te conectás a `PSYCHO-MASK` y la página se abre sola |
-| 💾 **Memoria** | recuerda efecto, color, brillo, velocidad y pulso entre encendidos |
-| 🔋 **Batería** | medición opcional de la LiPo, baja el brillo cuando queda poca y corta el humo si está crítica |
-| 🔁 **OTA** | se actualiza el firmware por WiFi sin abrir la máscara |
-| 🧪 **Modo demo** | la página funciona sin la máscara, con un ESP8266 simulado, ideal para mostrarla |
+| 👁️ **10 eye effects** | solid, breathe, blink, psycho flicker, heartbeat, strobe, rainbow, siren, glitch and off |
+| 🎨 **Any color** | 9 "elemental" presets plus a full RGB picker |
+| 💨 **3 mist modes** | off, continuous and configurable pulse, plus 1.5 s, 4 s and 8 s bursts |
+| 🔥 **RAGE MODE** | desynced red eyes with white flashes + mist, from the web or a physical button |
+| 🛡️ **Safety cutoff** | the mist maker never runs more than 45 s in a row, so it won't burn out if the tank runs dry |
+| 📶 **Own Wi-Fi + captive portal** | join `PSYCHO-MASK` and the page opens by itself |
+| 💾 **Remembers settings** | effect, color, brightness, speed and pulse survive power cycles |
+| 🔋 **Battery aware** | optional LiPo monitoring: dims the eyes when low, kills the mist when critical |
+| 🔁 **OTA updates** | flash new firmware over Wi-Fi without opening the mask |
+| 🧪 **Demo mode** | the page works without the mask, against a simulated ESP8266, perfect for showing it off |
 
-## Panel de control
+## Control panel
 
-Una sola página, sin frameworks ni dependencias externas: pesa ~55 KB y anda offline desde el ESP8266. La máscara dibujada arriba **corre el mismo motor de efectos que el firmware** (portado de C++ a JS), así que lo que ves en pantalla es lo que hacen los LEDs.
+A single page with no frameworks and no external dependencies: ~55 KB that works offline straight from the ESP8266. The mask drawn at the top **runs the same effects engine as the firmware** (ported from C++ to JS), so what you see on screen is exactly what the LEDs are doing.
 
 <div align="center">
-<img src="docs/img/ui-desktop.png" alt="Panel de control en escritorio" width="68%">
+<img src="docs/img/ui-desktop.png" alt="Control panel on desktop" width="68%">
 &nbsp;
-<img src="docs/img/ui-mobile.png" alt="Panel de control en el celular" width="26%">
+<img src="docs/img/ui-mobile.png" alt="Control panel on a phone" width="26%">
 </div>
 
-Detalles:
+Highlights:
 
-- estética cel-shaded tipo cómic: tinta negra gruesa, trama de puntos, sombras duras y onomatopeyas
-- la máscara habla con frases al azar en un globito de diálogo
-- RAGE sacude la pantalla, hace vibrar el celu y muestra la explosión a pantalla completa
-- el humo se ve saliendo del bozal en la vista previa cuando el atomizador está prendido
-- accesible: botones con `aria-pressed`, foco visible y `prefers-reduced-motion`
+- cel-shaded comic look: thick ink outlines, halftone dots, hard shadows and onomatopoeias
+- the mask talks with random one-liners in a speech bubble
+- RAGE shakes the screen, vibrates the phone and shows a full-screen comic burst
+- the preview shows mist coming out of the mouthpiece while the mist maker is on
+- accessible: `aria-pressed` buttons, visible focus and `prefers-reduced-motion` support
+
+> The interface text is in Spanish; the mask is from Argentina 🇦🇷.
 
 ## Hardware
 
-### Componentes
+### Bill of materials
 
-| Cant. | Componente | Notas |
+| Qty | Part | Notes |
 |:---:|---|---|
-| 1 | **NodeMCU v2/v3** (ESP8266) | o Wemos D1 mini, hay un entorno para cada una |
-| 2 | **LED WS2812B** | en cadena: DOUT del izquierdo → DIN del derecho |
-| 2 | Lentes de anteojos de sol | delante de los LEDs, hacen de difusor |
-| 1 | **Módulo humidificador ultrasónico** 5 V | los de USB con pastilla piezo de 16-20 mm |
-| 1 | MOSFET canal N logic-level | AO3400, IRLZ44N o similar |
-| 1 | **Batería LiPo 1S** (3.7 V) | |
-| 1 | **Elevador MT3608** | LiPo → 5 V para la placa, los LEDs y el atomizador |
-| 1 | **Módulo cargador TP4056** con protección (DW01) | carga por USB |
-| 1 | Interruptor deslizante | corte general |
-| 1 | Resistencia 330 Ω | en serie con la línea de datos de los LEDs |
-| 1 | Resistencia 220 Ω + 10 kΩ | gate y pull-down del MOSFET |
-| 1 | Capacitor 470-1000 µF | entre VBAT y GND, junto a los LEDs |
-| 1 | Pulsador *(opcional)* | cambiar efecto / RAGE sin el celu |
-| 1 | Resistencia 100 kΩ *(opcional)* | para medir la batería por A0 |
+| 1 | **NodeMCU v2/v3** (ESP8266) | or a Wemos D1 mini, there's a build environment for each |
+| 2 | **WS2812B LED** | daisy-chained: DOUT of the left eye → DIN of the right one |
+| 2 | Sunglasses lenses | in front of the LEDs, acting as diffusers |
+| 1 | **Ultrasonic mist maker module**, 5 V | the USB kind with a 16–20 mm piezo disc |
+| 1 | Logic-level N-channel MOSFET | AO3400, IRLZ44N or similar |
+| 1 | **1S LiPo battery** (3.7 V) | |
+| 1 | **MT3608 boost converter** | LiPo → 5 V for the board, LEDs and mist maker |
+| 1 | **TP4056 charger module** with protection (DW01) | USB charging |
+| 1 | Slide switch | main power |
+| 1 | 330 Ω resistor | in series with the LED data line |
+| 1 | 220 Ω + 10 kΩ resistors | MOSFET gate and pull-down |
+| 1 | 470–1000 µF capacitor | across +5 V and GND, close to the LEDs |
+| 1 | Push button *(optional)* | change effect / RAGE without the phone |
+| 1 | 100 kΩ resistor *(optional)* | battery sensing on A0 |
 
-### Conexiones
+### Wiring
 
-<img src="docs/wiring.svg" alt="Diagrama de conexiones" width="100%">
+<img src="docs/wiring.svg" alt="Wiring diagram" width="100%">
 
-| Señal | Pin | GPIO | Va a |
+| Signal | Pin | GPIO | Goes to |
 |---|:---:|:---:|---|
-| Datos de los ojos | `D2` | 4 | DIN del primer WS2812B (con 330 Ω) |
-| Humo | `D1` | 5 | gate del MOSFET |
-| Pulsador | `D5` | 14 | pulsador a GND (pull-up interno) |
-| Batería | `A0` | ADC | VBAT a través de 100 kΩ |
+| Eye data | `D2` | 4 | DIN of the first WS2812B (through 330 Ω) |
+| Mist | `D1` | 5 | MOSFET gate |
+| Button | `D5` | 14 | button to GND (internal pull-up) |
+| Battery | `A0` | ADC | battery + through 100 kΩ |
 
 > [!NOTE]
-> Se eligieron `D1`, `D2` y `D5` porque no son pines de arranque del ESP8266: el humo no se prende solo mientras bootea.
+> `D1`, `D2` and `D5` were chosen because they aren't ESP8266 boot-strapping pins: the mist can't turn on by itself while the board boots.
 
-### Alimentación
+### Power
 
-LiPo → TP4056 → interruptor → **elevador MT3608 a 5 V**, y de ahí salen la NodeMCU (pin `VIN`), los dos WS2812B y el atomizador. El elevador es necesario porque el regulador AMS1117 de la NodeMCU pide unos 4.3 V o más en `VIN`, más de lo que da la LiPo, y porque el atomizador rinde mucho mejor a 5 V.
+LiPo → TP4056 → switch → **MT3608 boosted to 5 V**, which feeds the NodeMCU (`VIN` pin), both WS2812B and the mist maker. The boost is needed because the NodeMCU's AMS1117 regulator wants about 4.3 V or more on `VIN`, more than a LiPo provides, and because the mist maker performs much better at 5 V.
 
-Los WS2812B a 5 V esperan un "1" lógico de al menos 3.5 V y el ESP8266 da 3.3 V. Con cables cortos y la resistencia de 330 Ω anda sin problemas. Si el primer LED titila o muestra colores raros, agregá un conversor de nivel (74AHCT125) o alimentá solo los LEDs directo de la LiPo.
+WS2812B LEDs at 5 V expect a logic "1" of at least 3.5 V and the ESP8266 outputs 3.3 V. With short wires and the 330 Ω resistor it works fine. If the first LED flickers or shows wrong colors, add a level shifter (74AHCT125) or power just the LEDs straight from the LiPo.
 
 ## Firmware
 
 ```mermaid
 flowchart LR
     subgraph ESP8266
-        LOOP[loop principal<br/>no bloqueante]
-        EYES[Eyes<br/>motor de efectos 60 fps]
-        MIST[Mist<br/>pulso + corte de seguridad]
-        BAT[Battery<br/>EMA + curva LiPo]
-        BTN[Button<br/>corto / largo]
+        LOOP[main loop<br/>non-blocking]
+        EYES[Eyes<br/>60 fps effects engine]
+        MIST[Mist<br/>pulse + safety cutoff]
+        BAT[Battery<br/>EMA + LiPo curve]
+        BTN[Button<br/>short / long press]
         CFG[(LittleFS<br/>settings.json)]
         WEB[Web<br/>AP + DNS + HTTP + mDNS]
         OTA[ArduinoOTA]
     end
-    PHONE([📱 celular]) -- WiFi PSYCHO-MASK --> WEB
+    PHONE([📱 phone]) -- Wi-Fi PSYCHO-MASK --> WEB
     WEB -- /api/* --> EYES & MIST
     LOOP --> EYES --> LEDS[[2× WS2812B]]
-    LOOP --> MIST --> FOG[[atomizador]]
+    LOOP --> MIST --> FOG[[mist maker]]
     BTN --> LOOP
     BAT --> LOOP
     LOOP <--> CFG
 ```
 
-- **Todo es no bloqueante**: no hay `delay()`, así los LEDs a 60 fps, el humo, el botón y el WiFi conviven sin trabarse.
-- **Corte de seguridad del humo**: cuenta cuánto lleva prendido y lo corta a los `MIST_MAX_ON_MS`, con 5 s de enfriamiento obligatorio.
-- **Dos formas de manejar el atomizador**: cortando la alimentación con el MOSFET (`MIST_DRIVE_POWER`) o simulando el botón táctil del módulo (`MIST_DRIVE_BUTTON`) para los que arrancan apagados.
-- **El humo siempre arranca apagado**, aunque se haya apagado la máscara con el humo prendido.
-- **Guardado con debounce**: los cambios se juntan y se escriben 2.5 s después del último, para no gastar la flash mientras movés un slider.
+- **Fully non-blocking**: no `delay()` anywhere, so the 60 fps LEDs, the mist, the button and Wi-Fi all run together without stalling.
+- **Mist safety cutoff**: tracks how long the mist has been on and stops it at `MIST_MAX_ON_MS`, followed by a mandatory 5 s cool-down.
+- **Two ways to drive the mist maker**: cutting its power with the MOSFET (`MIST_DRIVE_POWER`) or simulating a press of the module's touch button (`MIST_DRIVE_BUTTON`) for modules that start up switched off.
+- **The mist always boots off**, even if the mask was switched off with the mist running.
+- **Debounced saving**: changes are batched and written 2.5 s after the last one, so dragging a slider doesn't wear out the flash.
 
-Uso de recursos en la NodeMCU: **RAM 39 %** · **Flash 38 %**.
+Resource usage on a NodeMCU: **RAM 39 %** · **Flash 38 %**.
 
-## Cómo flashearla
+## Flashing
 
-Hace falta [PlatformIO](https://platformio.org/) (extensión de VS Code o CLI).
+**Option A — prebuilt binaries:** grab the `.bin` files from the [latest release](https://github.com/G4BY0/psycho-mask/releases/latest) and flash them with [esptool](https://github.com/espressif/esptool):
+
+```bash
+esptool.py --port COM3 write_flash 0x0 psycho-mask-nodemcuv2-firmware.bin 0x300000 psycho-mask-nodemcuv2-littlefs.bin
+```
+
+**Option B — build from source** with [PlatformIO](https://platformio.org/) (VS Code extension or CLI):
 
 ```bash
 git clone https://github.com/G4BY0/psycho-mask.git
 cd psycho-mask
 
 pio run -t upload      # 1. firmware
-pio run -t uploadfs    # 2. página web (carpeta data/ → LittleFS)
-pio device monitor     # 3. (opcional) ver el log por serie
+pio run -t uploadfs    # 2. web page (data/ folder → LittleFS)
+pio device monitor     # 3. (optional) serial log
 ```
 
 > [!IMPORTANT]
-> Hay que hacer **los dos** uploads. Si solo subís el firmware, la máscara funciona pero la página devuelve 404.
+> You need **both** uploads. With only the firmware the mask works, but the page returns 404.
 
-Para un Wemos D1 mini: `pio run -e d1_mini -t upload`.
+For a Wemos D1 mini: `pio run -e d1_mini -t upload`.
 
-**Por WiFi (OTA)**: conectate a la red de la máscara y corré
+**Over Wi-Fi (OTA):** join the mask's network and run
 
 ```bash
 pio run -e ota -t upload
 ```
 
-Cada push a `main` compila el firmware y la imagen de LittleFS en GitHub Actions. Si creás un tag `v*`, los `.bin` se adjuntan a un Release.
+Every push to `main` builds the firmware and the LittleFS image on GitHub Actions. Pushing a `v*` tag attaches the `.bin` files to a release.
 
-## Cómo usarla
+## Usage
 
-1. Prendé la máscara: los ojos arrancan parpadeando como un tubo fluorescente.
-2. En el celu, conectate a la red **`PSYCHO-MASK`**, clave **`psychomask`**.
-3. La página se abre sola (portal cautivo). Si no aparece, entrá a **http://192.168.4.1** o **http://psycho-mask.local**.
+1. Switch the mask on: the eyes boot up flickering like a fluorescent tube.
+2. On your phone, join the **`PSYCHO-MASK`** network, password **`psychomask`**.
+3. The page opens by itself (captive portal). If it doesn't, go to **http://192.168.4.1** or **http://psycho-mask.local**.
 
-**Pulsador físico** (si lo pusiste):
+**Physical button** (if fitted):
 
-| Gesto | Acción |
+| Gesture | Action |
 |---|---|
-| Toque corto | siguiente efecto de ojos |
-| Mantener 0.7 s | **RAGE** (4 s de furia + humo) |
+| Short press | next eye effect |
+| Hold 0.7 s | **RAGE** (4 s of fury + mist) |
 
-**Para probar la página sin la máscara**:
+**Try the page without the mask:**
 
 ```bash
-node tools/dev-server.mjs   # → http://localhost:8787 en modo demo
+node tools/dev-server.mjs   # → http://localhost:8787 in demo mode
 ```
 
-## API REST
+## REST API
 
-Todo lo que hace la página se puede hacer con `curl` o desde otra app. Cada `POST` devuelve el estado completo.
+Anything the page does can be done with `curl` or from another app. Every `POST` returns the full state.
 
-| Método | Ruta | Body | Qué hace |
+| Method | Path | Body | What it does |
 |---|---|---|---|
-| `GET` | `/api/state` | | estado completo |
-| `POST` | `/api/eyes` | `{"mode","color","brightness","speed"}` | cambia los ojos (todos los campos son opcionales) |
-| `POST` | `/api/mist` | `{"mode","pulseOn","pulseOff","burst"}` | `mode`: `off`·`on`·`pulse`; `burst` en ms |
-| `POST` | `/api/rage` | `{"ms":4000}` | RAGE MODE (máx. 15 s) |
-| `POST` | `/api/reboot` | | reinicia el ESP8266 |
+| `GET` | `/api/state` | | full state |
+| `POST` | `/api/eyes` | `{"mode","color","brightness","speed"}` | changes the eyes (every field is optional) |
+| `POST` | `/api/mist` | `{"mode","pulseOn","pulseOff","burst"}` | `mode`: `off`·`on`·`pulse`; `burst` in ms |
+| `POST` | `/api/rage` | `{"ms":4000}` | RAGE MODE (max 15 s) |
+| `POST` | `/api/reboot` | | restarts the ESP8266 |
 
-Modos de ojos: `off` `solid` `breathe` `blink` `flicker` `heartbeat` `strobe` `rainbow` `siren` `glitch`
+Eye modes: `off` `solid` `breathe` `blink` `flicker` `heartbeat` `strobe` `rainbow` `siren` `glitch`
 
 ```bash
-# ojos verdes corrosivos latiendo
+# corrosive-green heartbeat eyes
 curl -X POST http://192.168.4.1/api/eyes -H 'Content-Type: application/json' -d '{"mode":"heartbeat","color":"#57ff1a","speed":70}'
 
-# 3 segundos de humo
+# 3 seconds of mist
 curl -X POST http://192.168.4.1/api/mist -H 'Content-Type: application/json' -d '{"burst":3000}'
 ```
 
 <details>
-<summary>Ejemplo de <code>GET /api/state</code></summary>
+<summary>Sample <code>GET /api/state</code></summary>
 
 ```json
 {
@@ -249,80 +258,80 @@ curl -X POST http://192.168.4.1/api/mist -H 'Content-Type: application/json' -d 
 
 </details>
 
-## Configuración
+## Configuration
 
-Todo lo que depende de cómo está armada tu máscara se cambia en [`include/config.h`](include/config.h):
+Everything that depends on how your mask is built lives in [`include/config.h`](include/config.h):
 
-| Define | Por defecto | Para qué |
+| Define | Default | Purpose |
 |---|---|---|
-| `PIN_EYES` / `PIN_MIST` / `PIN_BUTTON` | `D2` / `D1` / `D5` | pines |
-| `MIST_DRIVE_MODE` | `MIST_DRIVE_POWER` | `MIST_DRIVE_BUTTON` si tu atomizador arranca apagado |
-| `MIST_BUTTON_PRESSES_OFF` | `1` | ponelo en `2` si tu módulo tiene un modo intermitente |
-| `MIST_MAX_ON_MS` | `45000` | corte de seguridad |
-| `BUTTON_ENABLED` | `1` | pulsador físico |
-| `BATTERY_SENSE_ENABLED` | `0` | `1` si agregaste la resistencia de 100 kΩ a A0 |
-| `AP_SSID` / `AP_PASSWORD` | `PSYCHO-MASK` / `psychomask` | red WiFi de la máscara |
-| `WIFI_STA_SSID` | `""` | además, unirse a una red existente |
-| `OTA_PASSWORD` | `psycho-ota` | clave para actualizar por WiFi |
+| `PIN_EYES` / `PIN_MIST` / `PIN_BUTTON` | `D2` / `D1` / `D5` | pins |
+| `MIST_DRIVE_MODE` | `MIST_DRIVE_POWER` | `MIST_DRIVE_BUTTON` if your mist maker starts up off |
+| `MIST_BUTTON_PRESSES_OFF` | `1` | set to `2` if your module has an intermittent mode |
+| `MIST_MAX_ON_MS` | `45000` | safety cutoff |
+| `BUTTON_ENABLED` | `1` | physical button |
+| `BATTERY_SENSE_ENABLED` | `0` | `1` if you added the 100 kΩ resistor to A0 |
+| `AP_SSID` / `AP_PASSWORD` | `PSYCHO-MASK` / `psychomask` | the mask's Wi-Fi network |
+| `WIFI_STA_SSID` | `""` | also join an existing network |
+| `OTA_PASSWORD` | `psycho-ota` | password for Wi-Fi updates |
 
-## Estructura del repo
+## Repository layout
 
 ```
 psycho-mask/
-├── include/config.h        ← pines y parámetros de TU máscara
+├── include/config.h        ← pins and settings for YOUR mask
 ├── src/
-│   ├── main.cpp            setup / loop, RAGE, guardado
-│   ├── eyes.*              motor de efectos de los WS2812B
-│   ├── mist.*              atomizador + corte de seguridad
-│   ├── battery.*           medición de la LiPo
-│   ├── button.h            pulsador con antirrebote
-│   ├── settings.*          persistencia en LittleFS
-│   └── web.*               AP, portal cautivo, mDNS y API REST
-├── data/                   la página (se sube con uploadfs)
+│   ├── main.cpp            setup / loop, RAGE, saving
+│   ├── eyes.*              WS2812B effects engine
+│   ├── mist.*              mist maker + safety cutoff
+│   ├── battery.*           LiPo monitoring
+│   ├── button.h            debounced push button
+│   ├── settings.*          LittleFS persistence
+│   └── web.*               AP, captive portal, mDNS and REST API
+├── data/                   the web page (uploaded with uploadfs)
 │   ├── index.html
 │   ├── style.css
-│   └── app.js              UI + port JS del motor de efectos + modo demo
-├── docs/                   diagrama y fotos
-├── tools/dev-server.mjs    servidor local para diseñar la UI
+│   └── app.js              UI + JS port of the effects engine + demo mode
+├── docs/                   wiring diagram and photos
+├── tools/dev-server.mjs    local server for working on the UI
 └── platformio.ini
 ```
 
-## Seguridad
+## Safety
 
 > [!WARNING]
-> **Estroboscópico**: los modos `strobe`, `glitch` y RAGE parpadean rápido. Ojo con personas fotosensibles en la convención.
+> **Strobe effects**: `strobe`, `glitch` and RAGE flash quickly. Be mindful of photosensitive people at conventions.
 
-- **Agua**: el atomizador sin agua se recalienta y se rompe. El corte de 45 s ayuda, pero revisá el tanque.
-- **LiPo**: usá un TP4056 *con* protección (el que tiene el chip DW01). No la cargues dentro de la máscara puesta y aislá bien los terminales.
-- **Electrónica + humedad**: dejá el ESP8266 lejos de la salida del vapor o protegelo con barniz conformal o termocontraíble.
-- **Visión**: los lentes oscuros reducen el brillo, pero no pongas los LEDs al máximo cerca de tus propios ojos.
+- **Water**: a mist maker running dry overheats and dies. The 45 s cutoff helps, but check the tank.
+- **LiPo**: use a TP4056 *with* protection (the one with the DW01 chip). Don't charge it while you're wearing the mask, and insulate the terminals well.
+- **Electronics + humidity**: keep the ESP8266 away from the mist outlet, or protect it with conformal coating or heat-shrink.
+- **Your eyes**: the dark lenses reduce brightness, but don't run the LEDs at full power right next to your own eyes.
 
-## Problemas comunes
+## Troubleshooting
 
-| Síntoma | Causa probable |
+| Symptom | Likely cause |
 |---|---|
-| La página da 404 | faltó `pio run -t uploadfs` |
-| Los ojos muestran colores cambiados | tu tira es RGB y no GRB: cambiá `EYES_PIXEL_TYPE` a `NEO_RGB + NEO_KHZ800` |
-| El primer LED anda raro o titila | falta la resistencia de 330 Ω o el capacitor de 1000 µF |
-| El humo no arranca con `ON` | tu módulo necesita que le aprieten el botón: usá `MIST_DRIVE_BUTTON` |
-| El humo se apaga solo | es el corte de seguridad, está bien: dale `ON` de nuevo o usá `PULSO` |
-| El ESP se reinicia al prender el humo | caída de tensión: capacitor más grande en la salida del MT3608 o un elevador aparte para el atomizador |
-| El celu se desconecta de la red | Android se va de redes sin internet: elegí "mantener conexión" |
+| The page returns 404 | you skipped `pio run -t uploadfs` |
+| Eye colors are swapped | your LEDs are RGB, not GRB: set `EYES_PIXEL_TYPE` to `NEO_RGB + NEO_KHZ800` |
+| The first LED flickers or acts weird | missing 330 Ω resistor or 1000 µF capacitor |
+| Mist doesn't start with `ON` | your module needs its button pressed: use `MIST_DRIVE_BUTTON` |
+| Mist turns itself off | that's the safety cutoff working: hit `ON` again or use `PULSE` |
+| The ESP resets when the mist turns on | voltage drop: bigger capacitor on the MT3608 output, or a separate boost for the mist maker |
+| The phone drops the network | Android leaves networks without internet: choose "stay connected" |
 
-## Próximos pasos
+## Roadmap
 
-- [ ] Sonidos: un DFPlayer mini con frases y risas
-- [ ] Micrófono: que los ojos reaccionen a la voz
-- [ ] Acelerómetro: RAGE automático al sacudir la cabeza
-- [ ] PCB propia en KiCad para reemplazar el cableado punto a punto
-- [ ] Carcasa impresa en 3D para la electrónica
+- [ ] Sound: a DFPlayer mini with voice lines and laughs
+- [ ] Microphone: eyes that react to your voice
+- [ ] Accelerometer: automatic RAGE when you shake your head
+- [ ] Custom KiCad PCB to replace the point-to-point wiring
+- [ ] 3D-printed enclosure for the electronics
 
 ---
 
 <div align="center">
 
-Hecho a mano por **[G4BY](https://github.com/G4BY0)** · Licencia [MIT](LICENSE)
+Handmade by **[G4BY](https://github.com/G4BY0)** · [MIT](LICENSE) license
 
-<sub>Proyecto de fans sin fines de lucro. No está afiliado con Gearbox Software ni 2K. Borderlands y Psycho son marcas de sus respectivos dueños. Las ilustraciones de la UI son originales.</sub>
+<sub>Non-profit fan project. Not affiliated with Gearbox Software or 2K. Borderlands and Psycho are trademarks of their respective owners. The UI artwork is original.</sub>
 
 </div>
