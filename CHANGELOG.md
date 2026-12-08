@@ -15,6 +15,11 @@ Primera versión publicada.
 - Medición opcional de la batería LiPo
 - Actualización por WiFi (OTA)
 
+### Hardware y documentación
+- Placa por defecto: NodeMCU v2/v3 (también compila para Wemos D1 mini)
+- Diagrama de conexiones con elevador MT3608 a 5 V
+- GIF y fotos de la máscara funcionando
+
 ### Panel web
 - Interfaz estilo cómic cel-shaded que funciona sin internet
 - Vista previa animada de la máscara, sincronizada con los LEDs
